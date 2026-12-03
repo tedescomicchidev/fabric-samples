@@ -183,6 +183,77 @@ def check_setup(c, data):
     c.check(f"Notebook {sn.NOTEBOOK}: loads the eventhouse tables of the ontology", not missing, ", ".join(missing))
 
 
+def check_cowork_plugin(c, data):
+    """cowork-plugin/: the package of tutorial part 5.1 (manifest, skills, zip, build script)."""
+    import importlib.util
+    import zipfile
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import cowork_plugin as cp
+
+    root = os.path.join(data, cp.PLUGIN_DIR)
+    pkg = os.path.join(root, cp.PACKAGE_DIR)
+    if not os.path.isdir(pkg):
+        c.check("Cowork plugin: package exists", False, "missing; run generate_data.py")
+        return
+    manifest = json.load(open(os.path.join(pkg, "manifest.json"), encoding="utf-8"))
+    names = [s["name"] for s in cp.SKILLS]
+    folders = [e["folder"] for e in manifest.get("agentSkills", [])]
+    bad = []
+    if manifest != cp.manifest():
+        bad.append("manifest.json differs from the generator")
+    if folders != [f"./skills/{n}" for n in names] or len(folders) > 20:
+        bad.append("agentSkills don't match the skills")
+    for field, cap in (("short", 30), ("full", 100)):
+        if len(manifest["name"][field]) > cap:
+            bad.append(f"name.{field} is over {cap} characters")
+    if len(manifest["description"]["short"]) > 80:
+        bad.append("description.short is over 80 characters")
+    for n in names:
+        text = open(os.path.join(pkg, "skills", n, "SKILL.md"), encoding="utf-8").read()
+        front = re.match(r"---\nname: (.+)\ndescription: \|\n  (.+)\n", text)
+        if not front or front.group(1) != n or not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", n):
+            bad.append(f"{n}: name doesn't match the folder")
+        elif len(front.group(2)) > 1024:
+            bad.append(f"{n}: description over 1024 characters")
+        companions = []
+        for dirpath, _, files in os.walk(os.path.join(pkg, "skills", n)):
+            companions += [os.path.join(dirpath, f) for f in files if f != "SKILL.md"]
+        if len(companions) > 20 or sum(os.path.getsize(f) for f in companions) > 10 * 1024 * 1024:
+            bad.append(f"{n}: too many or too large companion files")
+        for ref in re.findall(r"`references/([^`]+)`", text):
+            if not os.path.exists(os.path.join(pkg, "skills", n, "references", ref)):
+                bad.append(f"{n}: references/{ref} is missing")
+        for f in [os.path.join(pkg, "skills", n, "SKILL.md")] + companions:
+            if "{{" in open(f, encoding="utf-8").read():
+                bad.append(f"{n}: placeholder left in {os.path.basename(f)}")
+    c.check(f"Cowork plugin: manifest and {len(names)} skills are valid (names, descriptions, companions, references)",
+            not bad, "; ".join(bad[:5]))
+
+    zpath = os.path.join(root, cp.SKILLS_ONLY_ZIP)
+    with zipfile.ZipFile(zpath) as zf:
+        in_zip = {n: zf.read(n) for n in zf.namelist()}
+    same = in_zip == cp.package_files(pkg)
+    c.check(f"Cowork plugin: {cp.SKILLS_ONLY_ZIP} holds exactly the package folder", same,
+            "" if same else "run generate_data.py again")
+
+    spec = importlib.util.spec_from_file_location("build_plugin", os.path.join(root, cp.BUILD_SCRIPT))
+    bp = importlib.util.module_from_spec(spec)
+    ok, detail = True, ""
+    try:
+        spec.loader.exec_module(bp)
+        url = "https://api.fabric.microsoft.com/v1/mcp/workspaces/00000000-0000-0000-0000-000000000001/dataagents/00000000-0000-0000-0000-00000000000{}/agent"
+        conn = [(x["id"], x["name"], url.format(i + 2), "TestRegistration_01") for i, x in enumerate(cp.CONNECTORS)]
+        built = bp.build(bp.read_base(zpath), conn, "1.0.1")
+        expected = cp.manifest([(x, u, r) for x, (_, _, u, r) in zip(cp.CONNECTORS, conn)], "1.0.1")
+        if json.loads(built["manifest.json"]) != expected:
+            ok, detail = False, "the manifest with connectors differs from cowork_plugin.manifest()"
+        elif {k: v for k, v in built.items() if k != "manifest.json"} != {k: v for k, v in in_zip.items() if k != "manifest.json"}:
+            ok, detail = False, "the build changes files other than manifest.json"
+    except Exception as e:  # noqa: BLE001
+        ok, detail = False, f"{type(e).__name__}: {e}"
+    c.check(f"Cowork plugin: {cp.BUILD_SCRIPT} adds the {len(cp.CONNECTORS)} connectors and keeps the skills", ok, detail)
+
+
 def main():
     ap = argparse.ArgumentParser()
     here = os.path.dirname(os.path.abspath(__file__))
@@ -401,13 +472,14 @@ def main():
     tdir = os.path.join(args.data, "tutorial")
     pages = sorted(f for f in os.listdir(tdir) if f.endswith(".md")) if os.path.isdir(tdir) else []
     text = "".join(open(os.path.join(tdir, f), encoding="utf-8").read() for f in pages)
-    c.check("Tutorial: all pages rendered, no placeholders left", len(pages) == 11 and "{{" not in text,
+    c.check("Tutorial: all pages rendered, no placeholders left", len(pages) == 13 and "{{" not in text,
             f"{len(pages)} pages")
     if m:
         c.check("Tutorial: S4 pack UID matches README_data.md", uid in text, uid)
 
     check_ontology(c, args.data, tdir)
     check_setup(c, args.data)
+    check_cowork_plugin(c, args.data)
 
     print(f"\n{'All checks passed.' if c.failures == 0 else f'{c.failures} check(s) failed.'}")
     sys.exit(1 if c.failures else 0)

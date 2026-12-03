@@ -12,6 +12,7 @@ import shutil
 from collections import Counter
 from datetime import timedelta
 
+import cowork_plugin
 import ontology_spec
 import setup_notebook
 
@@ -277,6 +278,8 @@ def write_tutorial(g, out, factories, partners):
     """Render every template into <out>/tutorial/ and return the written file names."""
     ctx = build_context(g, factories, partners)
     ctx.update(setup_notebook.tutorial_context(out))
+    cowork_plugin.write_plugin(out, ctx)
+    ctx.update(cowork_plugin.tutorial_context(out))
     target = os.path.join(out, "tutorial")
     shutil.rmtree(target, ignore_errors=True)
     os.makedirs(target)

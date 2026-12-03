@@ -20,9 +20,10 @@ data, adds the demo agents, and ends with the demo script and what each scene de
 | `notebooks/setup_workspace.ipynb` | Optional: run in Fabric to set up part 0 (lakehouse, eventhouse, semantic model, with the data downloaded from GitHub) and create the ontology of parts 1 and 2 in one run ([shortcut](tutorial/tutorial-0-2-shortcut.md)) |
 | `semantic-model/` | Source data of that semantic model, for reference. Don't upload it. |
 | `work-context/` | Emails, Teams messages and SOPs for the Work IQ part of the demo |
-| [`tutorial/`](tutorial/README.md) | **The tutorial**: parts 0 to 4 follow the Learn ontology tutorial with this data, part 5 builds the demo agents, part 6 is the demo script with what each scene demonstrates |
+| [`cowork-plugin/`](cowork-plugin/README.md) | The T&T Copilot plugin for Copilot Cowork ([part 5.1](tutorial/tutorial-5-1-build-cowork-plugin.md)): a skills-only package to upload, and `build_plugin.py` to add the connectors to your data agents |
+| [`tutorial/`](tutorial/README.md) | **The tutorial**: parts 0 to 4 follow the Learn ontology tutorial with this data, part 5 builds the demo agents, part 6 is the demo script with what each scene demonstrates, parts 5.1 and 6.1 are the Copilot Cowork variant |
 | [`README_data.md`](README_data.md) | Row counts, seeded scenarios S1-S6 and design choices |
-| `generator/` | `generate_data.py` (fixed seed), `validate_data.py`, the tutorial templates, `ontology_spec.py` (the ontology that the notebooks create) and `setup_notebook.py` (writes the setup notebook with its data manifest) |
+| `generator/` | `generate_data.py` (fixed seed), `validate_data.py`, the tutorial templates, `ontology_spec.py` (the ontology that the notebooks create), `setup_notebook.py` (writes the setup notebook with its data manifest) and `cowork_plugin.py` (writes the Cowork plugin) |
 
 Data snapshot: **2026-11-25 07:00 UTC**. To move the storyline to another week, run
 `python generator/generate_data.py --as-of <a Wednesday>T07:00:00Z`.

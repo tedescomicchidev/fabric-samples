@@ -75,6 +75,20 @@ has the full script with prompts and expected answers.
 | 6 | 14:00 | **Action.** Create an incident (mocked), a task and a draft partner email; a human approves | T&T Copilot action tools | Generated items |
 | 7 | 16:00 | **Governance teaser (optional).** Which agents acted, on which data, under which identity | Agent inventory (mocked) | Agent activity |
 
+### Variant: Copilot Cowork
+
+The demo runs in Microsoft 365 Copilot Chat, with T&T Copilot built in Copilot Studio (parts 5 and 6), or in
+**Copilot Cowork**, with T&T Copilot as a plugin (parts 5.1 and 6.1). The data agents, the storyline and the
+expected answers are the same. The Cowork variant shows three more things:
+
+- **Expertise is packaged and shared.** Each scene is a skill: a reusable workflow with its procedure, output
+  format and rules. The skills and the data agent connectors are installed as one plugin, and can be shared
+  with a team.
+- **Copilot does the work, not only the answer.** Cowork plans several steps, calls several sources in one
+  task, and leaves results behind: a Word briefing, a reply draft, list items.
+- **The person stays in control.** Cowork asks for approval before it writes anything, and the skills create
+  drafts, never send.
+
 ### What's real and what's mocked
 
 | Component | In the demo | Real or mocked |
@@ -182,6 +196,9 @@ For parts 5 and 6 (the demo agents):
 - A demo user for Marta with a Microsoft 365 Copilot license and a mailbox. Use a test tenant or a dedicated
   demo account, not your own mailbox, because you'll import fictional emails into it.
 - Access to a Copilot Studio environment, and a SharePoint site where you can create a list.
+- For the Cowork variant (parts 5.1 and 6.1) instead of Copilot Studio: Copilot Cowork for the demo user, and
+  the rights to create an app registration in Microsoft Entra ID and an OAuth client registration in the Teams
+  Developer Portal. Part 5.1 lists the details.
 
 ## Download sample data
 

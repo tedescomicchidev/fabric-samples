@@ -4,6 +4,11 @@
 In this tutorial step, you build the agents that the demo shows, and connect them to Copilot. This part goes
 beyond the Learn tutorial. Each step follows a Learn article, linked in the section.
 
+> [!TIP]
+> To run the demo in **Copilot Cowork** instead of Microsoft 365 Copilot Chat, build T&T Copilot as a Cowork
+> plugin: do this part up to *Build T&T Copilot in Copilot Studio*, then continue with
+> [part 5.1](tutorial-5-1-build-cowork-plugin.md) instead of that section.
+
 ## How the agents fit together
 
 ```mermaid
@@ -303,4 +308,5 @@ You don't need to build it for the demo; it's a good closing point for "where th
 
 ## Next steps
 
-All agents are in place. Next, rehearse the storyline: [Run the demo](tutorial-6-run-the-demo.md).
+All agents are in place. Next, rehearse the storyline: [Run the demo](tutorial-6-run-the-demo.md). For the Cowork
+variant, continue with [Build a Cowork plugin](tutorial-5-1-build-cowork-plugin.md).

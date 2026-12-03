@@ -1,0 +1,46 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/vDevPreview/MicrosoftTeams.schema.json",
+  "manifestVersion": "devPreview",
+  "version": "1.0.0",
+  "id": "fb4fb660-4b86-5902-b686-569c9fe4105e",
+  "packageName": "com.github.tedescomicchidev.tracktrace.copilot",
+  "developer": {
+    "name": "Track & Trace demo",
+    "websiteUrl": "https://github.com/tedescomicchidev/fabric-samples/blob/pmi-track-and-trace-ontology/docs-samples/iq/ontology/new-experience/cowork-plugin/README.md",
+    "privacyUrl": "https://github.com/tedescomicchidev/fabric-samples/blob/pmi-track-and-trace-ontology/docs-samples/iq/ontology/new-experience/cowork-plugin/README.md#privacy",
+    "termsOfUseUrl": "https://github.com/tedescomicchidev/fabric-samples/blob/pmi-track-and-trace-ontology/docs-samples/iq/ontology/new-experience/cowork-plugin/README.md#terms-of-use"
+  },
+  "name": {
+    "short": "T&T Copilot",
+    "full": "T&T Copilot: Track & Trace demo skills for Copilot Cowork"
+  },
+  "description": {
+    "short": "Track & Trace demo: briefing, investigations, traces, supply risk, actions",
+    "full": "Skills for the fictional Track & Trace demo of the Fabric IQ ontology tutorial. They let Copilot Cowork act as T&T Copilot for Marta K., a Track & Trace Operations Specialist: a morning briefing, an aggregation mismatch investigation, a shipment's contents from a carrier email, an authority trace request with a reply draft, a supply risk check with a stock transfer proposal, and an incident, task and partner email draft that Marta approves. The data comes from two Fabric data agents, connected as MCP servers. All data is synthetic."
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "accentColor": "#0F6CBD",
+  "agentSkills": [
+    {
+      "folder": "./skills/tt-morning-briefing"
+    },
+    {
+      "folder": "./skills/tt-aggregation-investigation"
+    },
+    {
+      "folder": "./skills/tt-shipment-impact"
+    },
+    {
+      "folder": "./skills/tt-authority-trace-request"
+    },
+    {
+      "folder": "./skills/tt-supply-risk"
+    },
+    {
+      "folder": "./skills/tt-incident-and-actions"
+    }
+  ]
+}

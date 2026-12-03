@@ -7,6 +7,10 @@ expected answer from the data, the point it makes for the audience, and a fallba
 
 Show finished results; don't build anything live. Parts 0 to 5 are the preparation.
 
+> [!TIP]
+> This script uses T&T Copilot in Microsoft 365 Copilot Chat. For the same demo in Copilot Cowork, with the plugin
+> of part 5.1, use [part 6.1](tutorial-6-1-run-demo-cowork.md).
+
 ## Before you start
 
 - **Dates.** The prompts below use explicit dates, so they work on any day. The T&T Copilot instructions also fix

@@ -16,12 +16,15 @@ built on top of it.
 | [3. Explore the ontology](tutorial-3-explore-ontology.md) | Use the canvas views, the entity instances and the graph | The pack-to-warehouse trace as a graph path |
 | [4. Use the ontology agent](tutorial-4-use-agent.md) | Ask the scenario questions in natural language | Answers you can check against the expected values |
 | [5. Build the demo agents](tutorial-5-build-demo-agents.md) | Create the data agents, load the work context, build the Copilot agent | T&T Data Agent, Supply Chain Agent, T&T Copilot |
+| [5.1 Build a Cowork plugin](tutorial-5-1-build-cowork-plugin.md) (alternative) | Package T&T Copilot as skills and data agent connectors for Copilot Cowork, instead of the Copilot Studio agent | The T&T Copilot plugin, installed in Cowork |
 | [6. Run the demo](tutorial-6-run-the-demo.md) | Rehearse the seven scenes | A demo script with prompts, expected answers and talking points |
+| [6.1 Run the demo in Cowork](tutorial-6-1-run-demo-cowork.md) (alternative) | Rehearse the seven scenes in Copilot Cowork with the plugin | The same script, with what Cowork adds |
 | [7. Conclude and clean up](tutorial-7-conclusion.md) | Recap, open points to validate, clean up | |
 
 Parts 0 to 4 follow the Learn tutorial step by step. Keep it open next to this one for the screenshots.
-Parts 5 and 6 are specific to this demo. To set up or rebuild the environment quickly, use the setup notebook
-instead of parts 0 to 2, or the shortcut instead of parts 1 and 2.
+Parts 5 and 6 are specific to this demo. Parts 5.1 and 6.1 are the variant for Copilot Cowork: the same data
+agents and storyline, with T&T Copilot as a Cowork plugin instead of a Copilot Studio agent. To set up or rebuild
+the environment quickly, use the setup notebook instead of parts 0 to 2, or the shortcut instead of parts 1 and 2.
 
 **Data snapshot:** 2026-11-25 07:00 UTC. The storyline day is Wednesday 25 November 2026, and "yesterday" is Tuesday 24 November 2026.
 

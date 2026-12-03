@@ -42,7 +42,12 @@ When you finish, delete the resources you created.
    both data agents. If you published a data agent to the Agent Store, check that it's gone from Microsoft 365
    Copilot.
 1. In Copilot Studio, delete the *Track and Trace Copilot* agent.
-1. Delete the *T&T Incidents (mock ITSM)* list, the Planner plan, and the SOP files you uploaded.
+1. If you built the Cowork variant (part 5.1): remove the T&T Copilot plugin on its detail page in Cowork (and in
+   the Microsoft 365 admin center if an administrator uploaded it), delete the OAuth client registrations in the
+   Teams Developer Portal, delete the *T&T Copilot Cowork connector* app registration in Microsoft Entra ID, and
+   delete any briefing documents and scheduled tasks the demo created.
+1. Delete the *T&T Incidents (mock ITSM)* and *T&T Tasks (mock)* lists, the Planner plan, and the SOP files you
+   uploaded.
 1. Remove the imported emails, the drafts and any Teams posts from the demo user's Microsoft 365, or delete the
    demo user if you created one for this tutorial.
 1. Remove the sample data files you downloaded from your local machine.
