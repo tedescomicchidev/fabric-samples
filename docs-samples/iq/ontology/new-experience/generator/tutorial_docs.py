@@ -15,6 +15,7 @@ from datetime import timedelta
 import cowork_plugin
 import ontology_spec
 import setup_notebook
+import ux_experiences
 
 TEMPLATE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tutorial_templates")
 PLACEHOLDER = re.compile(r"\{\{\s*([a-z0-9_]+)\s*\}\}")
@@ -280,6 +281,8 @@ def write_tutorial(g, out, factories, partners):
     ctx.update(setup_notebook.tutorial_context(out))
     cowork_plugin.write_plugin(out, ctx)
     ctx.update(cowork_plugin.tutorial_context(out))
+    ux_experiences.write_experiences(out, ctx, g.as_of, g.s1_day)
+    ctx.update(ux_experiences.tutorial_context(out, g.as_of))
     target = os.path.join(out, "tutorial")
     shutil.rmtree(target, ignore_errors=True)
     os.makedirs(target)

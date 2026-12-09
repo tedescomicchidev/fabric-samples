@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in - T&amp;T partner portal</title>
+<style>
+  body { font-family: "Segoe UI", Arial, sans-serif; background: #f3f5f8; color: #1b1f24; margin: 0; }
+  main { max-width: 420px; margin: 10vh auto; background: #fff; padding: 32px; border-radius: 8px;
+         box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+  h1 { font-size: 22px; margin: 0 0 4px; color: #1f3864; }
+  p { margin: 0 0 20px; color: #555; }
+  label { display: block; font-weight: 600; margin: 16px 0 6px; }
+  select, input { width: 100%; box-sizing: border-box; padding: 9px; font-size: 15px; border: 1px solid #b8c0cc; border-radius: 4px; }
+  button { margin-top: 24px; width: 100%; padding: 10px; font-size: 15px; background: #1f3864; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+  .error { color: #a4262c; font-weight: 600; }
+  .note { font-size: 12px; color: #777; margin-top: 20px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>T&amp;T partner portal</h1>
+  <p>Your shipments, delays and estimated arrivals.</p>
+  %ERROR%
+  <form method="post" action="/login">
+    <label for="partner">Partner</label>
+    <select id="partner" name="partner">%OPTIONS%</select>
+    <label for="passcode">Passcode</label>
+    <input id="passcode" name="passcode" type="password" autocomplete="off" required>
+    <button type="submit">Sign in</button>
+  </form>
+  <p class="note">Demo sign-in with synthetic data. A real portal uses its own identity provider.</p>
+</main>
+</body>
+</html>

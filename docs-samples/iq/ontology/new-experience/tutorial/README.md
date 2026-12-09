@@ -20,11 +20,21 @@ built on top of it.
 | [6. Run the demo](tutorial-6-run-the-demo.md) | Rehearse the seven scenes | A demo script with prompts, expected answers and talking points |
 | [6.1 Run the demo in Cowork](tutorial-6-1-run-demo-cowork.md) (alternative) | Rehearse the seven scenes in Copilot Cowork with the plugin | The same script, with what Cowork adds |
 | [7. Conclude and clean up](tutorial-7-conclusion.md) | Recap, open points to validate, clean up | |
+| [8. User experiences: when to use which](tutorial-8-user-experiences.md) | Choose the surface for each T&T question; set up the experiences with one notebook | The decision guide, and **TrackTraceUX** |
+| [8.1 Interactive Power BI report](tutorial-8-1-interactive-report.md) | Explore aggregation errors by factory, line and shift | Report **TT Operations** |
+| [8.2 Paginated report](tutorial-8-2-paginated-report.md) | File the monthly rejections per market as a PDF | Paginated report **TTMonthlyRejections** |
+| [8.3 Scorecard](tutorial-8-3-scorecard.md) | Steer markets to targets with owners and check-ins | Scorecard **TT Health Scorecard** |
+| [8.4 Fabric app](tutorial-8-4-fabric-app.md) | Act on exceptions in a custom app built with Rayfin | The T&T exception workbench |
+| [8.5 Copilot in Power BI](tutorial-8-5-copilot-power-bi.md) | Ask the report; know when to use the data agent instead | A Copilot-ready model |
+| [8.6 Real-Time Dashboard](tutorial-8-6-realtime-dashboard.md) | See Line 3 stall while it runs, with a Teams alert | Dashboard **TT Line Monitor** |
+| [8.7 Partner portal](tutorial-8-7-partner-portal.md) | Embed a governed report for logistics partners | The T&T partner portal |
 
 Parts 0 to 4 follow the Learn tutorial step by step. Keep it open next to this one for the screenshots.
 Parts 5 and 6 are specific to this demo. Parts 5.1 and 6.1 are the variant for Copilot Cowork: the same data
 agents and storyline, with T&T Copilot as a Cowork plugin instead of a Copilot Studio agent. To set up or rebuild
 the environment quickly, use the setup notebook instead of parts 0 to 2, or the shortcut instead of parts 1 and 2.
+Part 8 is about the other ways people consume the same data, and when to use which; `notebooks/setup_experiences.ipynb`
+sets most of it up in one run.
 
 **Data snapshot:** 2026-11-25 07:00 UTC. The storyline day is Wednesday 25 November 2026, and "yesterday" is Tuesday 24 November 2026.
 

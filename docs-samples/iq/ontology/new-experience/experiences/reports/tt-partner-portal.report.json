@@ -1,0 +1,83 @@
+{
+ "config": "{\"version\":\"5.43\",\"themeCollection\":{},\"activeSectionIndex\":0,\"linguisticSchemaSyncVersion\":0}",
+ "layoutOptimization": 0,
+ "resourcePackages": [],
+ "filters": "[]",
+ "sections": [
+  {
+   "name": "d8a5f0cfbc8d5019a691",
+   "displayName": "My shipments",
+   "displayOption": 1,
+   "ordinal": 0,
+   "width": 1280,
+   "height": 720,
+   "config": "{}",
+   "filters": "[]",
+   "visualContainers": [
+    {
+     "x": 20,
+     "y": 10,
+     "z": 0,
+     "width": 900,
+     "height": 50,
+     "config": "{\"name\":\"cd8f007fca0e5be98c39\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":10,\"z\":0,\"width\":900,\"height\":50}}],\"singleVisual\":{\"visualType\":\"textbox\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"paragraphs\":[{\"textRuns\":[{\"value\":\"My shipments\",\"textStyle\":{\"fontSize\":\"18pt\",\"fontWeight\":\"bold\"}}]}]}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 20,
+     "y": 70,
+     "z": 1000,
+     "width": 300,
+     "height": 120,
+     "config": "{\"name\":\"3d36344f3968597487d1\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":70,\"z\":1000,\"width\":300,\"height\":120}}],\"singleVisual\":{\"visualType\":\"card\",\"drillFilterOtherVisuals\":true,\"projections\":{\"Values\":[{\"queryRef\":\"Shipment.Shipments\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"Shipment\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Shipments\"},\"Name\":\"Shipment.Shipments\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Shipments'\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 340,
+     "y": 70,
+     "z": 2000,
+     "width": 300,
+     "height": 120,
+     "config": "{\"name\":\"c0a121c56fe75977a1e4\",\"layouts\":[{\"id\":0,\"position\":{\"x\":340,\"y\":70,\"z\":2000,\"width\":300,\"height\":120}}],\"singleVisual\":{\"visualType\":\"card\",\"drillFilterOtherVisuals\":true,\"projections\":{\"Values\":[{\"queryRef\":\"Shipment.On-Time Arrival %\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"Shipment\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"On-Time Arrival %\"},\"Name\":\"Shipment.On-Time Arrival %\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'On-time arrival'\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 660,
+     "y": 70,
+     "z": 3000,
+     "width": 300,
+     "height": 120,
+     "config": "{\"name\":\"6cc1b76d7cbf5acab6c5\",\"layouts\":[{\"id\":0,\"position\":{\"x\":660,\"y\":70,\"z\":3000,\"width\":300,\"height\":120}}],\"singleVisual\":{\"visualType\":\"card\",\"drillFilterOtherVisuals\":true,\"projections\":{\"Values\":[{\"queryRef\":\"Shipment.Delayed Shipments\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"Shipment\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Delayed Shipments\"},\"Name\":\"Shipment.Delayed Shipments\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Delayed shipments'\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 980,
+     "y": 70,
+     "z": 4000,
+     "width": 280,
+     "height": 120,
+     "config": "{\"name\":\"4a26a72a7ce85263a9c5\",\"layouts\":[{\"id\":0,\"position\":{\"x\":980,\"y\":70,\"z\":4000,\"width\":280,\"height\":120}}],\"singleVisual\":{\"visualType\":\"card\",\"drillFilterOtherVisuals\":true,\"projections\":{\"Values\":[{\"queryRef\":\"Shipment.Avg Arrival Delay (h)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"Shipment\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Avg Arrival Delay (h)\"},\"Name\":\"Shipment.Avg Arrival Delay (h)\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Average arrival delay (h)'\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 20,
+     "y": 210,
+     "z": 5000,
+     "width": 420,
+     "height": 490,
+     "config": "{\"name\":\"3367824610005d22b59c\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":210,\"z\":5000,\"width\":420,\"height\":490}}],\"singleVisual\":{\"visualType\":\"clusteredColumnChart\",\"drillFilterOtherVisuals\":true,\"projections\":{\"Category\":[{\"queryRef\":\"Market.market_name\"}],\"Y\":[{\"queryRef\":\"Shipment.Avg Arrival Delay (h)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"Market\",\"Type\":0},{\"Name\":\"t1\",\"Entity\":\"Shipment\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"market_name\"},\"Name\":\"Market.market_name\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"Avg Arrival Delay (h)\"},\"Name\":\"Shipment.Avg Arrival Delay (h)\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Average arrival delay by market (h)'\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 460,
+     "y": 210,
+     "z": 6000,
+     "width": 800,
+     "height": 490,
+     "config": "{\"name\":\"1cce667db4a75755837b\",\"layouts\":[{\"id\":0,\"position\":{\"x\":460,\"y\":210,\"z\":6000,\"width\":800,\"height\":490}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"drillFilterOtherVisuals\":true,\"projections\":{\"Values\":[{\"queryRef\":\"Shipment.shipment_id\"},{\"queryRef\":\"Shipment.destination\"},{\"queryRef\":\"Shipment.status\"},{\"queryRef\":\"Shipment.planned_departure\"},{\"queryRef\":\"Shipment.planned_arrival\"},{\"queryRef\":\"Shipment.arrival\"},{\"queryRef\":\"Shipment.arrival_is_estimate\"},{\"queryRef\":\"Shipment.Avg Arrival Delay (h)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"Shipment\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"shipment_id\"},\"Name\":\"Shipment.shipment_id\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"destination\"},\"Name\":\"Shipment.destination\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"status\"},\"Name\":\"Shipment.status\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"planned_departure\"},\"Name\":\"Shipment.planned_departure\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"planned_arrival\"},\"Name\":\"Shipment.planned_arrival\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"arrival\"},\"Name\":\"Shipment.arrival\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"arrival_is_estimate\"},\"Name\":\"Shipment.arrival_is_estimate\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Avg Arrival Delay (h)\"},\"Name\":\"Shipment.Avg Arrival Delay (h)\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Shipments, delays and estimated arrivals'\"}}}}}]}}}",
+     "filters": "[]"
+    }
+   ]
+  }
+ ]
+}

@@ -254,6 +254,111 @@ def check_cowork_plugin(c, data):
     c.check(f"Cowork plugin: {cp.BUILD_SCRIPT} adds the {len(cp.CONNECTORS)} connectors and keeps the skills", ok, detail)
 
 
+def check_experiences(c, data):
+    """Part 8: the TrackTraceUX model, the report artifacts, the notebooks and experiences/."""
+    import ast
+    import re as _re
+    import xml.dom.minidom
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import ux_experiences as ux
+    import ux_model as um
+
+    t = um.ux_tables(data)
+    bim = um.model_bim(data)["model"]
+    cols = {tb["name"]: {col["name"] for col in tb["columns"]} for tb in bim["tables"]}
+    meas = {tb["name"]: {m["name"] for m in tb.get("measures", [])} for tb in bim["tables"]}
+    bad = []
+    for ft, fc, tt, tc in um.RELATIONSHIPS:
+        keys = [r[tc] for r in t[tt]["rows"]]
+        if fc not in cols[ft] or tc not in cols[tt] or len(keys) != len(set(keys)):
+            bad.append(f"{ft}[{fc}]->{tt}[{tc}]")
+        elif {r[fc] for r in t[ft]["rows"]} - set(keys):
+            bad.append(f"{ft}[{fc}] has values missing in {tt}")
+    c.check("UX model: relationships have unique keys and no orphan rows", not bad, ", ".join(bad))
+    for name, rep in (("operations", um.operations_report()), ("partner", um.partner_report())):
+        miss = [f"{tb}.{p}" for tb, p, k in um.report_fields(rep)
+                if not ((p in meas.get(tb, ())) if k == "Measure" else (p in cols.get(tb, ())))]
+        c.check(f"UX model: {name} report uses only existing fields", not miss, ", ".join(miss))
+    partner_tables = {f[0] for f in um.report_fields(um.partner_report())}
+    c.check("UX model: partner report reads only tables the Partner role allows",
+            partner_tables <= {"Shipment", "Partner", "Market"}, ", ".join(sorted(partner_tables)))
+    agg = {}
+    for r in t["LineShift"]["rows"]:
+        key = (r["line_id"], r["shift_date"])
+        agg[key] = agg.get(key, 0) + r["cases_with_mismatch"]
+    big = [k for k, v in agg.items() if v >= 5]
+    c.check("UX model: the only line-day with 5+ mismatches is S1 (PL-02-L3, 120 cases)",
+            len(big) == 1 and big[0][0] == "PL-02-L3" and agg[big[0]] == 120, str(big))
+    opened = sorted(r["submission_id"] for r in t["Submission"]["rows"] if r["is_open_rejection"])
+    c.check("UX model: open rejections are the two S3 submissions", opened == ["SUB-000163", "SUB-000167"], str(opened))
+
+    rdl = um.rejections_rdl("2026-11")
+    try:
+        doc = xml.dom.minidom.parseString(rdl.encode("utf-8"))
+        fields = [f.getAttribute("Name") for f in doc.getElementsByTagName("Field")]
+        refs = set(_re.findall(r"Fields!(\w+)\.Value", rdl))
+        dax_cols = set(_re.findall(r'"(\w+)", ', um.RDL_DAX))
+        ok = refs <= set(fields) and set(fields) == dax_cols
+        detail = f"fields {fields}, used {sorted(refs)}, DAX {sorted(dax_cols)}"
+    except Exception as e:  # noqa: BLE001
+        ok, detail = False, str(e)
+    c.check("Paginated report: RDL is well-formed and its fields match the DAX query", ok, detail)
+
+    nb_dir = os.path.join(data, "notebooks")
+    errors = []
+    for name in (ux.SETUP_NB, ux.SIM_NB):
+        path = os.path.join(nb_dir, name)
+        if not os.path.exists(path):
+            errors.append(f"{name} missing")
+            continue
+        nb = json.load(open(path, encoding="utf-8"))
+        for i, cell in enumerate(nb["cells"]):
+            if cell["cell_type"] == "code":
+                try:
+                    ast.parse("".join(cell["source"]))
+                except SyntaxError as e:
+                    errors.append(f"{name} cell {i}: {e}")
+    c.check("Part 8 notebooks: every code cell parses", not errors, "; ".join(errors[:3]))
+    nb = json.load(open(os.path.join(nb_dir, ux.SETUP_NB), encoding="utf-8"))
+    g = {}
+    exec("".join(nb["cells"][2]["source"]), g)  # noqa: S102 - the generated data cell, base64 JSON only
+    art = g["ARTIFACTS"]
+    c.check("Part 8 notebook: embedded model matches ux_model.py", art["model_bim"] == um.model_bim(data))
+    dash_tables = set(_re.findall(r"^(\w+)\s*$|\(\s*(\w+)\s*$", "\n".join(q["text"] for q in art["dashboard"]["queries"]),
+                                   _re.M))
+    used = {a or b for a, b in dash_tables}
+    known = {um.LIVE_EVENTS, um.LIVE_SCANNER, "LineScannerTelemetry", "lines"}
+    c.check("Real-Time Dashboard: queries use the live and telemetry tables only", used <= known, str(sorted(used)))
+
+    exp = os.path.join(data, ux.OUT_DIR)
+    left, pyerr = [], []
+    for dirpath, _, files in os.walk(exp):
+        for f in files:
+            path = os.path.join(dirpath, f)
+            if f.endswith((".rdl", ".json")):
+                continue
+            text = open(path, encoding="utf-8").read()
+            if _re.search(r"\{\{\s*[a-z0-9_]+\s*\}\}", text):
+                left.append(os.path.relpath(path, exp))
+            if f.endswith(".py"):
+                try:
+                    ast.parse(text)
+                except SyntaxError as e:
+                    pyerr.append(f"{f}: {e}")
+    c.check("experiences/: no placeholders left, Python files parse", not left and not pyerr,
+            ", ".join(left + pyerr))
+    tdir = os.path.join(data, "tutorial")
+    broken = []
+    for f in sorted(os.listdir(tdir)):
+        if not f.startswith("tutorial-8"):
+            continue
+        text = open(os.path.join(tdir, f), encoding="utf-8").read()
+        for link in _re.findall(r"\]\((\.\./[^)#\s]+|tutorial-[^)#\s]+)", text):
+            if not os.path.exists(os.path.normpath(os.path.join(tdir, link))):
+                broken.append(f"{f}: {link}")
+    c.check("Part 8 pages: relative links resolve", not broken, ", ".join(broken[:5]))
+
+
 def main():
     ap = argparse.ArgumentParser()
     here = os.path.dirname(os.path.abspath(__file__))
@@ -472,7 +577,7 @@ def main():
     tdir = os.path.join(args.data, "tutorial")
     pages = sorted(f for f in os.listdir(tdir) if f.endswith(".md")) if os.path.isdir(tdir) else []
     text = "".join(open(os.path.join(tdir, f), encoding="utf-8").read() for f in pages)
-    c.check("Tutorial: all pages rendered, no placeholders left", len(pages) == 13 and "{{" not in text,
+    c.check("Tutorial: all pages rendered, no placeholders left", len(pages) == 21 and "{{" not in text,
             f"{len(pages)} pages")
     if m:
         c.check("Tutorial: S4 pack UID matches README_data.md", uid in text, uid)
@@ -480,6 +585,7 @@ def main():
     check_ontology(c, args.data, tdir)
     check_setup(c, args.data)
     check_cowork_plugin(c, args.data)
+    check_experiences(c, args.data)
 
     print(f"\n{'All checks passed.' if c.failures == 0 else f'{c.failures} check(s) failed.'}")
     sys.exit(1 if c.failures else 0)

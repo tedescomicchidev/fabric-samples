@@ -1,0 +1,260 @@
+{
+ "config": "{\"version\":\"5.43\",\"themeCollection\":{},\"activeSectionIndex\":0,\"linguisticSchemaSyncVersion\":0}",
+ "layoutOptimization": 0,
+ "resourcePackages": [],
+ "filters": "[]",
+ "sections": [
+  {
+   "name": "f08db0b41d7b5457b03a",
+   "displayName": "Aggregation errors",
+   "displayOption": 1,
+   "ordinal": 0,
+   "width": 1280,
+   "height": 720,
+   "config": "{}",
+   "filters": "[]",
+   "visualContainers": [
+    {
+     "x": 20,
+     "y": 10,
+     "z": 0,
+     "width": 900,
+     "height": 50,
+     "config": "{\"name\":\"1e7080c038db5d73a1de\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":10,\"z\":0,\"width\":900,\"height\":50}}],\"singleVisual\":{\"visualType\":\"textbox\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"paragraphs\":[{\"textRuns\":[{\"value\":\"Aggregation errors by factory, line and shift\",\"textStyle\":{\"fontSize\":\"18pt\",\"fontWeight\":\"bold\"}}]}]}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 20,
+     "y": 70,
+     "z": 1000,
+     "width": 300,
+     "height": 120,
+     "config": "{\"name\":\"b176e3be3bd85ebf9fc3\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":70,\"z\":1000,\"width\":300,\"height\":120}}],\"singleVisual\":{\"visualType\":\"slicer\",\"drillFilterOtherVisuals\":true,\"projections\":{\"Values\":[{\"queryRef\":\"Factory.factory_name\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"Factory\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"factory_name\"},\"Name\":\"Factory.factory_name\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Factory'\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 20,
+     "y": 200,
+     "z": 2000,
+     "width": 300,
+     "height": 150,
+     "config": "{\"name\":\"bd6984e243835faa94ad\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":200,\"z\":2000,\"width\":300,\"height\":150}}],\"singleVisual\":{\"visualType\":\"slicer\",\"drillFilterOtherVisuals\":true,\"projections\":{\"Values\":[{\"queryRef\":\"Date.date\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"Date\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"date\"},\"Name\":\"Date.date\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Day'\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 340,
+     "y": 70,
+     "z": 3000,
+     "width": 290,
+     "height": 120,
+     "config": "{\"name\":\"50544a2edce05867aa1e\",\"layouts\":[{\"id\":0,\"position\":{\"x\":340,\"y\":70,\"z\":3000,\"width\":290,\"height\":120}}],\"singleVisual\":{\"visualType\":\"card\",\"drillFilterOtherVisuals\":true,\"projections\":{\"Values\":[{\"queryRef\":\"LineShift.Aggregation Error Rate %\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"LineShift\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Aggregation Error Rate %\"},\"Name\":\"LineShift.Aggregation Error Rate %\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Aggregation error rate'\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 650,
+     "y": 70,
+     "z": 4000,
+     "width": 290,
+     "height": 120,
+     "config": "{\"name\":\"3f6ec984dd92534388d2\",\"layouts\":[{\"id\":0,\"position\":{\"x\":650,\"y\":70,\"z\":4000,\"width\":290,\"height\":120}}],\"singleVisual\":{\"visualType\":\"card\",\"drillFilterOtherVisuals\":true,\"projections\":{\"Values\":[{\"queryRef\":\"LineShift.Cases With Mismatch\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"LineShift\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Cases With Mismatch\"},\"Name\":\"LineShift.Cases With Mismatch\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Cases with mismatch'\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 960,
+     "y": 70,
+     "z": 5000,
+     "width": 300,
+     "height": 120,
+     "config": "{\"name\":\"9ebf35a6c8a253ce8123\",\"layouts\":[{\"id\":0,\"position\":{\"x\":960,\"y\":70,\"z\":5000,\"width\":300,\"height\":120}}],\"singleVisual\":{\"visualType\":\"card\",\"drillFilterOtherVisuals\":true,\"projections\":{\"Values\":[{\"queryRef\":\"LineShift.Cases Aggregated\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"LineShift\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Cases Aggregated\"},\"Name\":\"LineShift.Cases Aggregated\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Cases aggregated'\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 340,
+     "y": 210,
+     "z": 6000,
+     "width": 450,
+     "height": 490,
+     "config": "{\"name\":\"c98a39c7ebda587d8a99\",\"layouts\":[{\"id\":0,\"position\":{\"x\":340,\"y\":210,\"z\":6000,\"width\":450,\"height\":490}}],\"singleVisual\":{\"visualType\":\"clusteredBarChart\",\"drillFilterOtherVisuals\":true,\"projections\":{\"Category\":[{\"queryRef\":\"ProductionLine.line_label\"}],\"Y\":[{\"queryRef\":\"LineShift.Aggregation Error Rate %\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"ProductionLine\",\"Type\":0},{\"Name\":\"t1\",\"Entity\":\"LineShift\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"line_label\"},\"Name\":\"ProductionLine.line_label\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"Aggregation Error Rate %\"},\"Name\":\"LineShift.Aggregation Error Rate %\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Error rate by line (drill into PL-02 Line 3)'\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 810,
+     "y": 210,
+     "z": 7000,
+     "width": 450,
+     "height": 240,
+     "config": "{\"name\":\"e049f8f8dfa85514936d\",\"layouts\":[{\"id\":0,\"position\":{\"x\":810,\"y\":210,\"z\":7000,\"width\":450,\"height\":240}}],\"singleVisual\":{\"visualType\":\"pivotTable\",\"drillFilterOtherVisuals\":true,\"projections\":{\"Rows\":[{\"queryRef\":\"ProductionLine.line_label\"}],\"Columns\":[{\"queryRef\":\"LineShift.shift\"}],\"Values\":[{\"queryRef\":\"LineShift.Aggregation Error Rate %\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"ProductionLine\",\"Type\":0},{\"Name\":\"t1\",\"Entity\":\"LineShift\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"line_label\"},\"Name\":\"ProductionLine.line_label\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"shift\"},\"Name\":\"LineShift.shift\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"Aggregation Error Rate %\"},\"Name\":\"LineShift.Aggregation Error Rate %\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Error rate by line and shift'\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 810,
+     "y": 460,
+     "z": 8000,
+     "width": 450,
+     "height": 240,
+     "config": "{\"name\":\"48eb37de03b153edbbd1\",\"layouts\":[{\"id\":0,\"position\":{\"x\":810,\"y\":460,\"z\":8000,\"width\":450,\"height\":240}}],\"singleVisual\":{\"visualType\":\"lineChart\",\"drillFilterOtherVisuals\":true,\"projections\":{\"Category\":[{\"queryRef\":\"Date.date\"}],\"Y\":[{\"queryRef\":\"LineShift.Aggregation Error Rate %\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"Date\",\"Type\":0},{\"Name\":\"t1\",\"Entity\":\"LineShift\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"date\"},\"Name\":\"Date.date\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"Aggregation Error Rate %\"},\"Name\":\"LineShift.Aggregation Error Rate %\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Error rate by day'\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 20,
+     "y": 360,
+     "z": 9000,
+     "width": 300,
+     "height": 340,
+     "config": "{\"name\":\"6b8f23d1a6015f85bdf5\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":360,\"z\":9000,\"width\":300,\"height\":340}}],\"singleVisual\":{\"visualType\":\"slicer\",\"drillFilterOtherVisuals\":true,\"projections\":{\"Values\":[{\"queryRef\":\"ProductionLine.line_label\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"ProductionLine\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"line_label\"},\"Name\":\"ProductionLine.line_label\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Line'\"}}}}}]}}}",
+     "filters": "[]"
+    }
+   ]
+  },
+  {
+   "name": "8f144b8c410457808a29",
+   "displayName": "Authority submissions",
+   "displayOption": 1,
+   "ordinal": 1,
+   "width": 1280,
+   "height": 720,
+   "config": "{}",
+   "filters": "[]",
+   "visualContainers": [
+    {
+     "x": 20,
+     "y": 10,
+     "z": 0,
+     "width": 900,
+     "height": 50,
+     "config": "{\"name\":\"8327bed053a6562a8dcd\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":10,\"z\":0,\"width\":900,\"height\":50}}],\"singleVisual\":{\"visualType\":\"textbox\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"paragraphs\":[{\"textRuns\":[{\"value\":\"Authority submissions by market\",\"textStyle\":{\"fontSize\":\"18pt\",\"fontWeight\":\"bold\"}}]}]}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 20,
+     "y": 70,
+     "z": 1000,
+     "width": 300,
+     "height": 200,
+     "config": "{\"name\":\"ec54c01ea34e5cea9dd3\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":70,\"z\":1000,\"width\":300,\"height\":200}}],\"singleVisual\":{\"visualType\":\"slicer\",\"drillFilterOtherVisuals\":true,\"projections\":{\"Values\":[{\"queryRef\":\"Market.market_name\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"Market\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"market_name\"},\"Name\":\"Market.market_name\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Market'\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 340,
+     "y": 70,
+     "z": 2000,
+     "width": 290,
+     "height": 120,
+     "config": "{\"name\":\"dc044fc7090955b8bd0b\",\"layouts\":[{\"id\":0,\"position\":{\"x\":340,\"y\":70,\"z\":2000,\"width\":290,\"height\":120}}],\"singleVisual\":{\"visualType\":\"card\",\"drillFilterOtherVisuals\":true,\"projections\":{\"Values\":[{\"queryRef\":\"Submission.Acceptance Rate %\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"Submission\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Acceptance Rate %\"},\"Name\":\"Submission.Acceptance Rate %\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Acceptance rate'\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 650,
+     "y": 70,
+     "z": 3000,
+     "width": 290,
+     "height": 120,
+     "config": "{\"name\":\"9500a0a9497c5c7a9e4f\",\"layouts\":[{\"id\":0,\"position\":{\"x\":650,\"y\":70,\"z\":3000,\"width\":290,\"height\":120}}],\"singleVisual\":{\"visualType\":\"card\",\"drillFilterOtherVisuals\":true,\"projections\":{\"Values\":[{\"queryRef\":\"Submission.Rejected Submissions\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"Submission\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Rejected Submissions\"},\"Name\":\"Submission.Rejected Submissions\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Rejected submissions'\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 960,
+     "y": 70,
+     "z": 4000,
+     "width": 300,
+     "height": 120,
+     "config": "{\"name\":\"d464dd8c5f6653a3ab62\",\"layouts\":[{\"id\":0,\"position\":{\"x\":960,\"y\":70,\"z\":4000,\"width\":300,\"height\":120}}],\"singleVisual\":{\"visualType\":\"card\",\"drillFilterOtherVisuals\":true,\"projections\":{\"Values\":[{\"queryRef\":\"Submission.Submitted Within SLA %\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"Submission\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Submitted Within SLA %\"},\"Name\":\"Submission.Submitted Within SLA %\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Submitted within SLA'\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 20,
+     "y": 290,
+     "z": 5000,
+     "width": 600,
+     "height": 410,
+     "config": "{\"name\":\"d8508b87d81d58c6a6e5\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":290,\"z\":5000,\"width\":600,\"height\":410}}],\"singleVisual\":{\"visualType\":\"clusteredColumnChart\",\"drillFilterOtherVisuals\":true,\"projections\":{\"Category\":[{\"queryRef\":\"Date.week_start\"}],\"Y\":[{\"queryRef\":\"Submission.Acceptance Rate %\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"Date\",\"Type\":0},{\"Name\":\"t1\",\"Entity\":\"Submission\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"week_start\"},\"Name\":\"Date.week_start\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"Acceptance Rate %\"},\"Name\":\"Submission.Acceptance Rate %\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Acceptance rate by week'\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 640,
+     "y": 210,
+     "z": 6000,
+     "width": 620,
+     "height": 490,
+     "config": "{\"name\":\"229208c1747156c2bb8d\",\"layouts\":[{\"id\":0,\"position\":{\"x\":640,\"y\":210,\"z\":6000,\"width\":620,\"height\":490}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"drillFilterOtherVisuals\":true,\"projections\":{\"Values\":[{\"queryRef\":\"Submission.submission_id\"},{\"queryRef\":\"Market.market_name\"},{\"queryRef\":\"Submission.shipment_id\"},{\"queryRef\":\"Submission.submitted_ts\"},{\"queryRef\":\"Submission.rejection_code\"},{\"queryRef\":\"Submission.resubmitted\"},{\"queryRef\":\"Submission.Rejected Submissions\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"Submission\",\"Type\":0},{\"Name\":\"t1\",\"Entity\":\"Market\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"submission_id\"},\"Name\":\"Submission.submission_id\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"market_name\"},\"Name\":\"Market.market_name\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"shipment_id\"},\"Name\":\"Submission.shipment_id\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"submitted_ts\"},\"Name\":\"Submission.submitted_ts\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"rejection_code\"},\"Name\":\"Submission.rejection_code\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"resubmitted\"},\"Name\":\"Submission.resubmitted\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Rejected Submissions\"},\"Name\":\"Submission.Rejected Submissions\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Rejected submissions and their reason'\"}}}}}]}}}",
+     "filters": "[]"
+    }
+   ]
+  },
+  {
+   "name": "7386e47843b15a05a258",
+   "displayName": "Shipments",
+   "displayOption": 1,
+   "ordinal": 2,
+   "width": 1280,
+   "height": 720,
+   "config": "{}",
+   "filters": "[]",
+   "visualContainers": [
+    {
+     "x": 20,
+     "y": 10,
+     "z": 0,
+     "width": 900,
+     "height": 50,
+     "config": "{\"name\":\"a71cb73fa75954569664\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":10,\"z\":0,\"width\":900,\"height\":50}}],\"singleVisual\":{\"visualType\":\"textbox\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"paragraphs\":[{\"textRuns\":[{\"value\":\"Shipments and partners\",\"textStyle\":{\"fontSize\":\"18pt\",\"fontWeight\":\"bold\"}}]}]}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 20,
+     "y": 70,
+     "z": 1000,
+     "width": 300,
+     "height": 200,
+     "config": "{\"name\":\"e498440f611957a988dd\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":70,\"z\":1000,\"width\":300,\"height\":200}}],\"singleVisual\":{\"visualType\":\"slicer\",\"drillFilterOtherVisuals\":true,\"projections\":{\"Values\":[{\"queryRef\":\"Partner.partner_name\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"Partner\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"partner_name\"},\"Name\":\"Partner.partner_name\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Partner'\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 340,
+     "y": 70,
+     "z": 2000,
+     "width": 290,
+     "height": 120,
+     "config": "{\"name\":\"03529ce3e877527c8267\",\"layouts\":[{\"id\":0,\"position\":{\"x\":340,\"y\":70,\"z\":2000,\"width\":290,\"height\":120}}],\"singleVisual\":{\"visualType\":\"card\",\"drillFilterOtherVisuals\":true,\"projections\":{\"Values\":[{\"queryRef\":\"Shipment.On-Time Arrival %\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"Shipment\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"On-Time Arrival %\"},\"Name\":\"Shipment.On-Time Arrival %\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'On-time arrival'\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 650,
+     "y": 70,
+     "z": 3000,
+     "width": 290,
+     "height": 120,
+     "config": "{\"name\":\"8f1d4fdee0ad50a1b628\",\"layouts\":[{\"id\":0,\"position\":{\"x\":650,\"y\":70,\"z\":3000,\"width\":290,\"height\":120}}],\"singleVisual\":{\"visualType\":\"card\",\"drillFilterOtherVisuals\":true,\"projections\":{\"Values\":[{\"queryRef\":\"Shipment.Delayed Shipments\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"Shipment\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Delayed Shipments\"},\"Name\":\"Shipment.Delayed Shipments\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Delayed shipments'\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 960,
+     "y": 70,
+     "z": 4000,
+     "width": 300,
+     "height": 120,
+     "config": "{\"name\":\"4713b5b5fa96566484e1\",\"layouts\":[{\"id\":0,\"position\":{\"x\":960,\"y\":70,\"z\":4000,\"width\":300,\"height\":120}}],\"singleVisual\":{\"visualType\":\"card\",\"drillFilterOtherVisuals\":true,\"projections\":{\"Values\":[{\"queryRef\":\"Shipment.Avg Arrival Delay (h)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"Shipment\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Avg Arrival Delay (h)\"},\"Name\":\"Shipment.Avg Arrival Delay (h)\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Average arrival delay (h)'\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 20,
+     "y": 290,
+     "z": 5000,
+     "width": 500,
+     "height": 410,
+     "config": "{\"name\":\"81195ed7335e5dd6bfb5\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":290,\"z\":5000,\"width\":500,\"height\":410}}],\"singleVisual\":{\"visualType\":\"clusteredBarChart\",\"drillFilterOtherVisuals\":true,\"projections\":{\"Category\":[{\"queryRef\":\"Partner.partner_name\"}],\"Y\":[{\"queryRef\":\"Shipment.On-Time Arrival %\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"Partner\",\"Type\":0},{\"Name\":\"t1\",\"Entity\":\"Shipment\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"partner_name\"},\"Name\":\"Partner.partner_name\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"On-Time Arrival %\"},\"Name\":\"Shipment.On-Time Arrival %\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'On-time arrival by partner'\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 540,
+     "y": 210,
+     "z": 6000,
+     "width": 720,
+     "height": 490,
+     "config": "{\"name\":\"1d8a8cbe5e8953058486\",\"layouts\":[{\"id\":0,\"position\":{\"x\":540,\"y\":210,\"z\":6000,\"width\":720,\"height\":490}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"drillFilterOtherVisuals\":true,\"projections\":{\"Values\":[{\"queryRef\":\"Shipment.shipment_id\"},{\"queryRef\":\"Partner.partner_name\"},{\"queryRef\":\"Market.market_name\"},{\"queryRef\":\"Shipment.status\"},{\"queryRef\":\"Shipment.planned_arrival\"},{\"queryRef\":\"Shipment.arrival\"},{\"queryRef\":\"Shipment.Avg Arrival Delay (h)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"Shipment\",\"Type\":0},{\"Name\":\"t1\",\"Entity\":\"Partner\",\"Type\":0},{\"Name\":\"t2\",\"Entity\":\"Market\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"shipment_id\"},\"Name\":\"Shipment.shipment_id\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"partner_name\"},\"Name\":\"Partner.partner_name\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t2\"}},\"Property\":\"market_name\"},\"Name\":\"Market.market_name\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"status\"},\"Name\":\"Shipment.status\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"planned_arrival\"},\"Name\":\"Shipment.planned_arrival\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"arrival\"},\"Name\":\"Shipment.arrival\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Avg Arrival Delay (h)\"},\"Name\":\"Shipment.Avg Arrival Delay (h)\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Shipments'\"}}}}}]}}}",
+     "filters": "[]"
+    }
+   ]
+  }
+ ]
+}

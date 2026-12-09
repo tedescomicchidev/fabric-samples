@@ -1,0 +1,487 @@
+{
+ "name": "TT Health Scorecard",
+ "start": "2026-10-26",
+ "end": "2026-12-30",
+ "goals": [
+  {
+   "name": "Market Alpha: Aggregation error rate",
+   "market": "Market Alpha",
+   "kpi": "Aggregation error rate",
+   "format": "0.00%",
+   "lower_is_better": true,
+   "target": 0.005,
+   "values": [
+    {
+     "timestamp": "2026-10-26T00:00:00Z",
+     "value": 0.0,
+     "target": 0.005,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-02T00:00:00Z",
+     "value": 0.00079,
+     "target": 0.005,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-09T00:00:00Z",
+     "value": 0.00167,
+     "target": 0.005,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-16T00:00:00Z",
+     "value": 0.00067,
+     "target": 0.005,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-23T00:00:00Z",
+     "value": 0.00173,
+     "target": 0.005,
+     "status": 1
+    }
+   ]
+  },
+  {
+   "name": "Market Alpha: Submission acceptance rate",
+   "market": "Market Alpha",
+   "kpi": "Submission acceptance rate",
+   "format": "0.0%",
+   "lower_is_better": false,
+   "target": 0.98,
+   "values": [
+    {
+     "timestamp": "2026-10-26T00:00:00Z",
+     "value": 1.0,
+     "target": 0.98,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-02T00:00:00Z",
+     "value": 1.0,
+     "target": 0.98,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-09T00:00:00Z",
+     "value": 1.0,
+     "target": 0.98,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-16T00:00:00Z",
+     "value": 1.0,
+     "target": 0.98,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-23T00:00:00Z",
+     "value": 1.0,
+     "target": 0.98,
+     "status": 1
+    }
+   ]
+  },
+  {
+   "name": "Market Alpha: Submitted within SLA",
+   "market": "Market Alpha",
+   "kpi": "Submitted within SLA",
+   "format": "0.0%",
+   "lower_is_better": false,
+   "target": 0.99,
+   "values": [
+    {
+     "timestamp": "2026-10-26T00:00:00Z",
+     "value": 1.0,
+     "target": 0.99,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-02T00:00:00Z",
+     "value": 1.0,
+     "target": 0.99,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-09T00:00:00Z",
+     "value": 1.0,
+     "target": 0.99,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-16T00:00:00Z",
+     "value": 1.0,
+     "target": 0.99,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-23T00:00:00Z",
+     "value": 1.0,
+     "target": 0.99,
+     "status": 1
+    }
+   ]
+  },
+  {
+   "name": "Market Beta: Aggregation error rate",
+   "market": "Market Beta",
+   "kpi": "Aggregation error rate",
+   "format": "0.00%",
+   "lower_is_better": true,
+   "target": 0.005,
+   "values": [
+    {
+     "timestamp": "2026-10-26T00:00:00Z",
+     "value": 0.00188,
+     "target": 0.005,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-02T00:00:00Z",
+     "value": 0.00129,
+     "target": 0.005,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-09T00:00:00Z",
+     "value": 0.0,
+     "target": 0.005,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-16T00:00:00Z",
+     "value": 0.00086,
+     "target": 0.005,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-23T00:00:00Z",
+     "value": 0.0,
+     "target": 0.005,
+     "status": 1
+    }
+   ]
+  },
+  {
+   "name": "Market Beta: Submission acceptance rate",
+   "market": "Market Beta",
+   "kpi": "Submission acceptance rate",
+   "format": "0.0%",
+   "lower_is_better": false,
+   "target": 0.98,
+   "values": [
+    {
+     "timestamp": "2026-10-26T00:00:00Z",
+     "value": 0.88889,
+     "target": 0.98,
+     "status": 3
+    },
+    {
+     "timestamp": "2026-11-02T00:00:00Z",
+     "value": 1.0,
+     "target": 0.98,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-09T00:00:00Z",
+     "value": 1.0,
+     "target": 0.98,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-16T00:00:00Z",
+     "value": 1.0,
+     "target": 0.98,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-23T00:00:00Z",
+     "value": 1.0,
+     "target": 0.98,
+     "status": 1
+    }
+   ]
+  },
+  {
+   "name": "Market Beta: Submitted within SLA",
+   "market": "Market Beta",
+   "kpi": "Submitted within SLA",
+   "format": "0.0%",
+   "lower_is_better": false,
+   "target": 0.99,
+   "values": [
+    {
+     "timestamp": "2026-10-26T00:00:00Z",
+     "value": 1.0,
+     "target": 0.99,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-02T00:00:00Z",
+     "value": 1.0,
+     "target": 0.99,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-09T00:00:00Z",
+     "value": 1.0,
+     "target": 0.99,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-16T00:00:00Z",
+     "value": 1.0,
+     "target": 0.99,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-23T00:00:00Z",
+     "value": 1.0,
+     "target": 0.99,
+     "status": 1
+    }
+   ]
+  },
+  {
+   "name": "Market Delta: Aggregation error rate",
+   "market": "Market Delta",
+   "kpi": "Aggregation error rate",
+   "format": "0.00%",
+   "lower_is_better": true,
+   "target": 0.005,
+   "values": [
+    {
+     "timestamp": "2026-10-26T00:00:00Z",
+     "value": 0.0,
+     "target": 0.005,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-02T00:00:00Z",
+     "value": 0.00119,
+     "target": 0.005,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-09T00:00:00Z",
+     "value": 0.00122,
+     "target": 0.005,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-16T00:00:00Z",
+     "value": 0.00123,
+     "target": 0.005,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-23T00:00:00Z",
+     "value": 0.0,
+     "target": 0.005,
+     "status": 1
+    }
+   ]
+  },
+  {
+   "name": "Market Delta: Submission acceptance rate",
+   "market": "Market Delta",
+   "kpi": "Submission acceptance rate",
+   "format": "0.0%",
+   "lower_is_better": false,
+   "target": 0.98,
+   "values": [
+    {
+     "timestamp": "2026-10-26T00:00:00Z",
+     "value": 1.0,
+     "target": 0.98,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-02T00:00:00Z",
+     "value": 1.0,
+     "target": 0.98,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-09T00:00:00Z",
+     "value": 0.8,
+     "target": 0.98,
+     "status": 3
+    },
+    {
+     "timestamp": "2026-11-16T00:00:00Z",
+     "value": 1.0,
+     "target": 0.98,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-23T00:00:00Z",
+     "value": 1.0,
+     "target": 0.98,
+     "status": 1
+    }
+   ]
+  },
+  {
+   "name": "Market Delta: Submitted within SLA",
+   "market": "Market Delta",
+   "kpi": "Submitted within SLA",
+   "format": "0.0%",
+   "lower_is_better": false,
+   "target": 0.99,
+   "values": [
+    {
+     "timestamp": "2026-10-26T00:00:00Z",
+     "value": 1.0,
+     "target": 0.99,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-02T00:00:00Z",
+     "value": 1.0,
+     "target": 0.99,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-09T00:00:00Z",
+     "value": 1.0,
+     "target": 0.99,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-16T00:00:00Z",
+     "value": 1.0,
+     "target": 0.99,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-23T00:00:00Z",
+     "value": 1.0,
+     "target": 0.99,
+     "status": 1
+    }
+   ]
+  },
+  {
+   "name": "Market Gamma: Aggregation error rate",
+   "market": "Market Gamma",
+   "kpi": "Aggregation error rate",
+   "format": "0.00%",
+   "lower_is_better": true,
+   "target": 0.005,
+   "values": [
+    {
+     "timestamp": "2026-10-26T00:00:00Z",
+     "value": 0.0,
+     "target": 0.005,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-02T00:00:00Z",
+     "value": 0.0,
+     "target": 0.005,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-09T00:00:00Z",
+     "value": 0.00176,
+     "target": 0.005,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-16T00:00:00Z",
+     "value": 0.00081,
+     "target": 0.005,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-23T00:00:00Z",
+     "value": 0.23622,
+     "target": 0.005,
+     "status": 3
+    }
+   ]
+  },
+  {
+   "name": "Market Gamma: Submission acceptance rate",
+   "market": "Market Gamma",
+   "kpi": "Submission acceptance rate",
+   "format": "0.0%",
+   "lower_is_better": false,
+   "target": 0.98,
+   "values": [
+    {
+     "timestamp": "2026-10-26T00:00:00Z",
+     "value": 0.88889,
+     "target": 0.98,
+     "status": 3
+    },
+    {
+     "timestamp": "2026-11-02T00:00:00Z",
+     "value": 1.0,
+     "target": 0.98,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-09T00:00:00Z",
+     "value": 1.0,
+     "target": 0.98,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-16T00:00:00Z",
+     "value": 1.0,
+     "target": 0.98,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-23T00:00:00Z",
+     "value": 0.5,
+     "target": 0.98,
+     "status": 3
+    }
+   ]
+  },
+  {
+   "name": "Market Gamma: Submitted within SLA",
+   "market": "Market Gamma",
+   "kpi": "Submitted within SLA",
+   "format": "0.0%",
+   "lower_is_better": false,
+   "target": 0.99,
+   "values": [
+    {
+     "timestamp": "2026-10-26T00:00:00Z",
+     "value": 1.0,
+     "target": 0.99,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-02T00:00:00Z",
+     "value": 1.0,
+     "target": 0.99,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-09T00:00:00Z",
+     "value": 1.0,
+     "target": 0.99,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-16T00:00:00Z",
+     "value": 1.0,
+     "target": 0.99,
+     "status": 1
+    },
+    {
+     "timestamp": "2026-11-23T00:00:00Z",
+     "value": 1.0,
+     "target": 0.99,
+     "status": 1
+    }
+   ]
+  }
+ ]
+}

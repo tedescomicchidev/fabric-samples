@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%PARTNER_NAME% - T&amp;T partner portal</title>
+<style>
+  html, body { height: 100%; margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #f3f5f8; color: #1b1f24; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 12px 24px; background: #1f3864; color: #fff; }
+  header h1 { font-size: 18px; margin: 0; }
+  header a { color: #fff; }
+  #status { padding: 8px 24px; color: #555; font-size: 13px; }
+  #report { height: calc(100% - 100px); margin: 0 16px 16px; background: #fff; border-radius: 6px; }
+  .error { color: #a4262c; font-weight: 600; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/powerbi-client@2.23.1/dist/powerbi.min.js"></script>
+</head>
+<body>
+<header>
+  <h1>T&amp;T partner portal: %PARTNER_NAME% (%PARTNER_ID%)</h1>
+  <a href="/logout">Sign out</a>
+</header>
+<div id="status">Loading your report...</div>
+<div id="report"></div>
+<script>
+  const statusEl = document.getElementById("status");
+  let report = null;
+
+  async function embedConfig() {
+    const r = await fetch("/api/embed", { credentials: "same-origin" });
+    const body = await r.json();
+    if (!r.ok) { throw new Error(body.error || ("HTTP " + r.status)); }
+    return body;
+  }
+
+  function scheduleRefresh(expiration) {
+    // Get a new embed token 5 minutes before the current one expires.
+    const ms = Math.max(60000, Date.parse(expiration) - Date.now() - 5 * 60000);
+    setTimeout(async () => {
+      try {
+        const cfg = await embedConfig();
+        await report.setAccessToken(cfg.token);
+        scheduleRefresh(cfg.expiration);
+      } catch (e) { statusEl.innerHTML = '<span class="error">Session expired. Reload the page.</span>'; }
+    }, ms);
+  }
+
+  (async () => {
+    try {
+      if (!window.powerbi) { throw new Error("The Power BI JavaScript client didn't load (check internet access to cdn.jsdelivr.net)."); }
+      const cfg = await embedConfig();
+      const models = window["powerbi-client"].models;
+      report = powerbi.embed(document.getElementById("report"), {
+        type: "report",
+        id: cfg.reportId,
+        embedUrl: cfg.embedUrl,
+        accessToken: cfg.token,
+        tokenType: models.TokenType.Embed,
+        settings: { panes: { filters: { visible: false }, pageNavigation: { visible: false } } }
+      });
+      report.on("loaded", () => { statusEl.textContent = "Showing only the shipments of %PARTNER_NAME%. Synthetic demo data."; });
+      report.on("error", (e) => { statusEl.innerHTML = '<span class="error">Power BI: ' + (e.detail && e.detail.message || "error") + "</span>"; });
+      scheduleRefresh(cfg.expiration);
+    } catch (e) {
+      statusEl.innerHTML = '<span class="error"></span>';
+      statusEl.firstChild.textContent = "Couldn't load the report: " + e.message;
+    }
+  })();
+</script>
+</body>
+</html>

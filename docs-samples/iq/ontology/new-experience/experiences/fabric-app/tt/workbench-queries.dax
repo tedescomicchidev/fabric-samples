@@ -1,0 +1,52 @@
+// DAX queries of the T&T exception workbench, against the semantic model TrackTraceUX.
+// The app sends them with client.connectors.ttmodel.executeQuery({ query }). Result columns are named as shown
+// below; the connector returns them in result.table.columns.
+
+// 1. Aggregation mismatch queue: line-days with at least 5 shipping cases with a mismatch.
+//    Expected with the sample data: PL-02 Line 3 on Tuesday 24 November 2026, 120 cases, Market Gamma.
+EVALUATE
+FILTER(
+    SUMMARIZECOLUMNS(
+        'ProductionLine'[line_id],
+        'ProductionLine'[line_label],
+        'Date'[date],
+        'Market'[market_name],
+        "cases_with_mismatch", [Cases With Mismatch],
+        "cases_aggregated", [Cases Aggregated]
+    ),
+    [cases_with_mismatch] >= 5
+)
+ORDER BY 'Date'[date] DESC, [cases_with_mismatch] DESC
+
+// 2. Rejected authority submissions without a corrected resubmission.
+//    Expected: SUB-000163 and SUB-000167 (Market Gamma, MISSING_AGGREGATION_DATA).
+EVALUATE
+SELECTCOLUMNS(
+    FILTER('Submission', 'Submission'[is_open_rejection] = TRUE()),
+    "submission_id", 'Submission'[submission_id],
+    "shipment_id", 'Submission'[shipment_id],
+    "market_name", RELATED('Market'[market_name]),
+    "submission_type", 'Submission'[submission_type],
+    "submitted_ts", 'Submission'[submitted_ts],
+    "sla_due_ts", 'Submission'[sla_due_ts],
+    "rejection_code", 'Submission'[rejection_code],
+    "rejection_reason", 'Submission'[rejection_reason]
+)
+ORDER BY [submitted_ts] DESC
+
+// 3. Delayed shipments that haven't arrived yet.
+//    Expected: SHP-20261123-PL01-BETD1 (Northgate Haulage), status DELAYED.
+EVALUATE
+SELECTCOLUMNS(
+    FILTER('Shipment', 'Shipment'[is_delayed] = TRUE() && 'Shipment'[status] <> "DELIVERED"),
+    "shipment_id", 'Shipment'[shipment_id],
+    "partner_name", RELATED('Partner'[partner_name]),
+    "market_name", RELATED('Market'[market_name]),
+    "destination", 'Shipment'[destination],
+    "status", 'Shipment'[status],
+    "planned_arrival", 'Shipment'[planned_arrival],
+    "arrival", 'Shipment'[arrival],
+    "arrival_delay_hours", 'Shipment'[arrival_delay_hours],
+    "case_count", 'Shipment'[case_count]
+)
+ORDER BY [arrival_delay_hours] DESC

@@ -89,6 +89,12 @@ expected answers are the same. The Cowork variant shows three more things:
 - **The person stays in control.** Cowork asks for approval before it writes anything, and the skills create
   drafts, never send.
 
+### Beyond the chat: user experiences
+
+Part 8 shows the same governed data through seven more surfaces (an interactive report, a paginated report, a
+scorecard, a Fabric app, Copilot in Power BI, a Real-Time Dashboard and a partner portal) and explains **when to use
+which and why**. It's independent of the agent demo: it needs parts 0 to 2 only, and one notebook sets most of it up.
+
 ### What's real and what's mocked
 
 | Component | In the demo | Real or mocked |

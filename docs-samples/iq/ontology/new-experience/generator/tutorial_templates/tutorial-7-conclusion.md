@@ -50,6 +50,11 @@ When you finish, delete the resources you created.
    uploaded.
 1. Remove the imported emails, the drafts and any Teams posts from the demo user's Microsoft 365, or delete the
    demo user if you created one for this tutorial.
+1. If you built the user experiences (part 8): delete the *TT Partner Portal* app registration and its security
+   group in Microsoft Entra ID, turn the service-principal tenant setting back off if you turned it on only for this
+   demo, stop `portal.py`, delete the Activator item *TT Line Alerts* and the report subscription (both go with the
+   workspace), and delete the local `tt-workbench` project. The Fabric app, the scorecard and the dashboard are
+   deleted with the workspace.
 1. Remove the sample data files you downloaded from your local machine.
 
 ## Next steps

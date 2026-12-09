@@ -1,0 +1,167 @@
+{
+ "$schema": "https://dataexplorer.azure.com/static/d/schema/52/dashboard.json",
+ "schema_version": "52",
+ "title": "TT Line Monitor",
+ "autoRefresh": {
+  "enabled": true,
+  "defaultInterval": "30s",
+  "minInterval": "30s"
+ },
+ "baseQueries": [],
+ "tiles": [
+  {
+   "id": "4aa37f4d-bbf6-5dc0-807c-fb563cc22dbf",
+   "title": "PL-02 line status, last 15 minutes",
+   "visualType": "table",
+   "pageId": "c4a9613a-bad6-5e49-a546-811e62f2e4af",
+   "layout": {
+    "x": 0,
+    "y": 0,
+    "width": 12,
+    "height": 8
+   },
+   "queryRef": {
+    "kind": "query",
+    "queryId": "f0d0e0cb-dbb4-5e58-a7e6-86122b5e025a"
+   },
+   "visualOptions": {}
+  },
+  {
+   "id": "5303cd20-76d3-5d52-832f-172152adf449",
+   "title": "Cases aggregated per minute (KQL from the slide)",
+   "visualType": "timechart",
+   "pageId": "c4a9613a-bad6-5e49-a546-811e62f2e4af",
+   "layout": {
+    "x": 12,
+    "y": 0,
+    "width": 12,
+    "height": 8
+   },
+   "queryRef": {
+    "kind": "query",
+    "queryId": "04fcbe54-859d-5a1b-a160-6386fadf8fcf"
+   },
+   "visualOptions": {}
+  },
+  {
+   "id": "990e7fdc-c336-52a7-9580-2984f89f39cf",
+   "title": "Case aggregation scanner read rate (%)",
+   "visualType": "timechart",
+   "pageId": "c4a9613a-bad6-5e49-a546-811e62f2e4af",
+   "layout": {
+    "x": 0,
+    "y": 8,
+    "width": 24,
+    "height": 7
+   },
+   "queryRef": {
+    "kind": "query",
+    "queryId": "61ddea67-c3a7-5901-8ec4-c110d62475ad"
+   },
+   "visualOptions": {}
+  },
+  {
+   "id": "5dfe0dad-0ef3-5b79-a1c5-21540109eeaa",
+   "title": "PL-02 Line 3 case aggregation station on 24 Nov (scanner telemetry)",
+   "visualType": "timechart",
+   "pageId": "b9153530-8dff-5c31-be9f-9389d8c3c07f",
+   "layout": {
+    "x": 0,
+    "y": 0,
+    "width": 24,
+    "height": 8
+   },
+   "queryRef": {
+    "kind": "query",
+    "queryId": "004b1867-2dd1-5366-8381-85f6ef85fd22"
+   },
+   "visualOptions": {}
+  },
+  {
+   "id": "f7f681a0-4133-5d56-861b-22377ff38ded",
+   "title": "Station mode of PL-02 Line 3 on 24 Nov",
+   "visualType": "table",
+   "pageId": "b9153530-8dff-5c31-be9f-9389d8c3c07f",
+   "layout": {
+    "x": 0,
+    "y": 8,
+    "width": 24,
+    "height": 7
+   },
+   "queryRef": {
+    "kind": "query",
+    "queryId": "7765bd94-471b-5217-a093-b30d4ef36266"
+   },
+   "visualOptions": {}
+  }
+ ],
+ "parameters": [],
+ "dataSources": [
+  {
+   "id": "a9dae3f0-e128-5826-92b0-3812b9e27c9d",
+   "name": "TrackTraceEH",
+   "clusterUri": "{{CLUSTER_URI}}",
+   "database": "{{DATABASE_ID}}",
+   "workspace": "{{WORKSPACE_ID}}",
+   "kind": "kusto-trident",
+   "scopeId": "kusto-trident"
+  }
+ ],
+ "pages": [
+  {
+   "name": "Live",
+   "id": "c4a9613a-bad6-5e49-a546-811e62f2e4af"
+  },
+  {
+   "name": "Replay 24 Nov",
+   "id": "b9153530-8dff-5c31-be9f-9389d8c3c07f"
+  }
+ ],
+ "queries": [
+  {
+   "id": "f0d0e0cb-dbb4-5e58-a7e6-86122b5e025a",
+   "dataSource": {
+    "kind": "inline",
+    "dataSourceId": "a9dae3f0-e128-5826-92b0-3812b9e27c9d"
+   },
+   "text": "let lines = datatable(line: string)[\"PL-02-L1\", \"PL-02-L2\", \"PL-02-L3\", \"PL-02-L4\"];\nlines\n| join kind=leftouter (\n    LineEventLive\n    | where ts > ago(15m) and event_type == \"AGGREGATE\" and object_level == \"CASE\"\n    | summarize cases = count(), last_case = max(ts) by line = location_id\n  ) on line\n| extend cases = coalesce(cases, 0)\n| extend status = iff(cases == 0 or last_case < ago(3m), \"\ud83d\udd34 No case aggregation\", \"\ud83d\udfe2 Aggregating normally\")\n| project line, status, cases_last_15_min = cases, last_case\n| order by line asc",
+   "usedVariables": []
+  },
+  {
+   "id": "04fcbe54-859d-5a1b-a160-6386fadf8fcf",
+   "dataSource": {
+    "kind": "inline",
+    "dataSourceId": "a9dae3f0-e128-5826-92b0-3812b9e27c9d"
+   },
+   "text": "LineEventLive\n| where ts > ago(15m)\n| where event_type == 'AGGREGATE' and object_level == 'CASE'\n| summarize n = count() by location_id, bin(ts, 1m)\n| order by ts asc",
+   "usedVariables": []
+  },
+  {
+   "id": "61ddea67-c3a7-5901-8ec4-c110d62475ad",
+   "dataSource": {
+    "kind": "inline",
+    "dataSourceId": "a9dae3f0-e128-5826-92b0-3812b9e27c9d"
+   },
+   "text": "LineScannerLive\n| where ts > ago(15m) and station == \"CASE_AGGREGATION\"\n| summarize read_rate_pct = avg(read_rate_pct) by line_id, bin(ts, 1m)\n| order by ts asc",
+   "usedVariables": []
+  },
+  {
+   "id": "004b1867-2dd1-5366-8381-85f6ef85fd22",
+   "dataSource": {
+    "kind": "inline",
+    "dataSourceId": "a9dae3f0-e128-5826-92b0-3812b9e27c9d"
+   },
+   "text": "LineScannerTelemetry\n| where line_id == \"PL-02-L3\" and station == \"CASE_AGGREGATION\"\n| where ts between (datetime(2026-11-24T00:00:00Z) .. datetime(2026-11-25T00:00:00Z))\n| summarize read_rate_pct = avg(read_rate_pct) by bin(ts, 15m)\n| order by ts asc",
+   "usedVariables": []
+  },
+  {
+   "id": "7765bd94-471b-5217-a093-b30d4ef36266",
+   "dataSource": {
+    "kind": "inline",
+    "dataSourceId": "a9dae3f0-e128-5826-92b0-3812b9e27c9d"
+   },
+   "text": "LineScannerTelemetry\n| where line_id == \"PL-02-L3\" and station == \"CASE_AGGREGATION\"\n| where ts between (datetime(2026-11-24T00:00:00Z) .. datetime(2026-11-25T00:00:00Z))\n| summarize from_utc = min(ts), to_utc = max(ts), readings = count() by station_mode, scanner_status\n| order by from_utc asc",
+   "usedVariables": []
+  }
+ ]
+}
