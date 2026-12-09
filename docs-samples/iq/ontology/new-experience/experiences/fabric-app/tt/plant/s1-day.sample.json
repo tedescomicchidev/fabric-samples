@@ -1,0 +1,212 @@
+{
+ "about": "Rows of plant-queries.dax P1 (LineHour) with minutes_bypass from P2 (StationHour, CASE_AGGREGATION) for the S1 line-day, and the outcomes whatIf.ts must return. Generated from the sample data; use it in a unit test (node tt/plant/whatIf.check.mjs).",
+ "lineId": "PL-02-L3",
+ "day": "2026-11-24",
+ "bypassPeriod": {
+  "fromLocal": "2026-11-24T07:40:00",
+  "toLocal": "2026-11-24T19:40:00"
+ },
+ "hours": [
+  {
+   "hourLocal": "2026-11-24T06:00:00",
+   "planCases": 10,
+   "casesAggregated": 9,
+   "casesWithMismatch": 0,
+   "minutesBypass": 0
+  },
+  {
+   "hourLocal": "2026-11-24T07:00:00",
+   "planCases": 10,
+   "casesAggregated": 10,
+   "casesWithMismatch": 3,
+   "minutesBypass": 20
+  },
+  {
+   "hourLocal": "2026-11-24T08:00:00",
+   "planCases": 10,
+   "casesAggregated": 10,
+   "casesWithMismatch": 10,
+   "minutesBypass": 60
+  },
+  {
+   "hourLocal": "2026-11-24T09:00:00",
+   "planCases": 10,
+   "casesAggregated": 10,
+   "casesWithMismatch": 10,
+   "minutesBypass": 60
+  },
+  {
+   "hourLocal": "2026-11-24T10:00:00",
+   "planCases": 10,
+   "casesAggregated": 10,
+   "casesWithMismatch": 10,
+   "minutesBypass": 60
+  },
+  {
+   "hourLocal": "2026-11-24T11:00:00",
+   "planCases": 10,
+   "casesAggregated": 10,
+   "casesWithMismatch": 10,
+   "minutesBypass": 60
+  },
+  {
+   "hourLocal": "2026-11-24T12:00:00",
+   "planCases": 10,
+   "casesAggregated": 10,
+   "casesWithMismatch": 10,
+   "minutesBypass": 60
+  },
+  {
+   "hourLocal": "2026-11-24T13:00:00",
+   "planCases": 10,
+   "casesAggregated": 10,
+   "casesWithMismatch": 10,
+   "minutesBypass": 60
+  },
+  {
+   "hourLocal": "2026-11-24T14:00:00",
+   "planCases": 10,
+   "casesAggregated": 10,
+   "casesWithMismatch": 10,
+   "minutesBypass": 60
+  },
+  {
+   "hourLocal": "2026-11-24T15:00:00",
+   "planCases": 10,
+   "casesAggregated": 10,
+   "casesWithMismatch": 10,
+   "minutesBypass": 60
+  },
+  {
+   "hourLocal": "2026-11-24T16:00:00",
+   "planCases": 10,
+   "casesAggregated": 10,
+   "casesWithMismatch": 10,
+   "minutesBypass": 60
+  },
+  {
+   "hourLocal": "2026-11-24T17:00:00",
+   "planCases": 10,
+   "casesAggregated": 10,
+   "casesWithMismatch": 10,
+   "minutesBypass": 60
+  },
+  {
+   "hourLocal": "2026-11-24T18:00:00",
+   "planCases": 10,
+   "casesAggregated": 10,
+   "casesWithMismatch": 10,
+   "minutesBypass": 60
+  },
+  {
+   "hourLocal": "2026-11-24T19:00:00",
+   "planCases": 10,
+   "casesAggregated": 10,
+   "casesWithMismatch": 7,
+   "minutesBypass": 40
+  },
+  {
+   "hourLocal": "2026-11-24T20:00:00",
+   "planCases": 10,
+   "casesAggregated": 10,
+   "casesWithMismatch": 0,
+   "minutesBypass": 0
+  },
+  {
+   "hourLocal": "2026-11-24T21:00:00",
+   "planCases": 10,
+   "casesAggregated": 10,
+   "casesWithMismatch": 0,
+   "minutesBypass": 0
+  },
+  {
+   "hourLocal": "2026-11-24T22:00:00",
+   "planCases": 0,
+   "casesAggregated": 1,
+   "casesWithMismatch": 0,
+   "minutesBypass": 0
+  }
+ ],
+ "scenarios": [
+  {
+   "key": "actual",
+   "label": "What happened: bypass until the repair",
+   "decision": {
+    "mode": "BYPASS",
+    "startLocal": "2026-11-24T07:40:00",
+    "fixedLocal": "2026-11-24T19:40:00",
+    "repairStopMinutes": 0
+   },
+   "expected": {
+    "casesOut": 160,
+    "planCases": 160,
+    "shortVsPlan": 0,
+    "mismatchCases": 120,
+    "casesLostToStop": 0,
+    "bypassMinutes": 720,
+    "stopMinutes": 0,
+    "rejectionRisk": true
+   }
+  },
+  {
+   "key": "early_fix",
+   "label": "Bypass, technician fixes it at 09:00 (30 min repair stop)",
+   "decision": {
+    "mode": "BYPASS",
+    "startLocal": "2026-11-24T07:40:00",
+    "fixedLocal": "2026-11-24T09:00:00",
+    "repairStopMinutes": 30
+   },
+   "expected": {
+    "casesOut": 155,
+    "planCases": 160,
+    "shortVsPlan": 5,
+    "mismatchCases": 13,
+    "casesLostToStop": 5,
+    "bypassMinutes": 80,
+    "stopMinutes": 30,
+    "rejectionRisk": true
+   }
+  },
+  {
+   "key": "stop_early",
+   "label": "Stop the line instead of bypass, fixed at 09:00 (30 min repair)",
+   "decision": {
+    "mode": "STOP",
+    "startLocal": "2026-11-24T07:40:00",
+    "fixedLocal": "2026-11-24T09:00:00",
+    "repairStopMinutes": 30
+   },
+   "expected": {
+    "casesOut": 142,
+    "planCases": 160,
+    "shortVsPlan": 18,
+    "mismatchCases": 0,
+    "casesLostToStop": 18,
+    "bypassMinutes": 0,
+    "stopMinutes": 110,
+    "rejectionRisk": false
+   }
+  },
+  {
+   "key": "stop_late",
+   "label": "Stop the line until the actual repair",
+   "decision": {
+    "mode": "STOP",
+    "startLocal": "2026-11-24T07:40:00",
+    "fixedLocal": "2026-11-24T19:40:00",
+    "repairStopMinutes": 0
+   },
+   "expected": {
+    "casesOut": 40,
+    "planCases": 160,
+    "shortVsPlan": 120,
+    "mismatchCases": 0,
+    "casesLostToStop": 120,
+    "bypassMinutes": 0,
+    "stopMinutes": 720,
+    "rejectionRisk": false
+   }
+  }
+ ]
+}

@@ -43,7 +43,8 @@ The rest has no public API and takes about 10 minutes in the service.
 
 1. Open the semantic model **{{ux_model}}** in the service and select **Prep data for AI**.
 1. **Simplify the data schema:** keep the tables Factory, ProductionLine, Market, Partner, LineShift, Shipment,
-   Submission and Date; deselect `Date[day_sort]` and the hidden key columns if they're listed. Select **Apply**.
+   Submission and Date; deselect the plant-screen tables (LineHour, StationHour, StationStatus, MaintenanceEvent),
+   `Date[day_sort]` and the hidden key columns if they're listed. Select **Apply**.
 1. **Add AI instructions:** paste the text from
    [`experiences/copilot-power-bi/ai-instructions.md`](../experiences/copilot-power-bi/ai-instructions.md) (business
    terms, targets, the shift letters, and analysis rules). Select **Apply**.

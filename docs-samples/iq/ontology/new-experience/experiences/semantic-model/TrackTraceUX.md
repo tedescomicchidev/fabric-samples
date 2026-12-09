@@ -15,6 +15,10 @@ It's an import model whose rows are embedded in its Power Query expressions, so 
 | Shipment | 124 | Truck shipments from factories to market warehouses, with the logistics partner that carries them and the arrival delay. |
 | Submission | 170 | Trace submissions (dispatch and arrival messages) to the tax authorities, with the authority's response. |
 | Date | 32 | Calendar (one row per day). Weeks start on Monday. |
+| LineHour | 4,441 | Plan, output and aggregation mismatches per production line and hour. The plan is the line's rated cases per hour while a production order runs. Feeds the plant screen. |
+| StationHour | 1,728 | Aggregation scanner readings per line, station and hour, from the 5-minute telemetry: codes expected and read, and the minutes the station was degraded, in bypass or idle. |
+| StationStatus | 177 | Status periods of the aggregation scanners: from when to when a station had a given scanner status (OK, DEGRADED, IDLE) and mode (NORMAL, BYPASS). |
+| MaintenanceEvent | 57 | Maintenance log of the lines: scanner faults, operating mode changes (bypass) and repairs. |
 
 ## Measures
 
@@ -33,6 +37,12 @@ It's an import model whose rows are embedded in its Power Query expressions, so 
 | Open Rejections | Submission | `#,0` | Rejected submissions without a corrected resubmission. |
 | Acceptance Rate % | Submission | `0.0%` | Accepted submissions divided by answered (accepted or rejected) submissions. Target: 98%. |
 | Submitted Within SLA % | Submission | `0.0%` | Share of submissions sent before the authority's SLA deadline. Target: 99%. |
+| Plan Cases | LineHour | `#,0` | Planned shipping cases (rated speed while an order runs). |
+| Line Output Cases | LineHour | `#,0` | Shipping cases the line aggregated. |
+| Line Mismatch Cases | LineHour | `#,0` | Shipping cases with an aggregation mismatch or rework. |
+| Output vs Plan | LineHour | `+#,0;-#,0;0` | Cases above (+) or below (-) plan. |
+| Station Read Rate % | StationHour | `0.0%` | Average read rate the aggregation scanners reported. Below 98% is a degradation. |
+| Minutes In Bypass | StationHour | `#,0` | Minutes an aggregation station ran in BYPASS mode. |
 
 ## Relationships (many to one, single direction)
 
@@ -45,6 +55,11 @@ It's an import model whose rows are embedded in its Power Query expressions, so 
 - `Shipment[departure_date]` to `Date[date]`
 - `Submission[market_id]` to `Market[market_id]`
 - `Submission[event_date]` to `Date[date]`
+- `LineHour[line_id]` to `ProductionLine[line_id]`
+- `LineHour[hour_date]` to `Date[date]`
+- `StationHour[line_id]` to `ProductionLine[line_id]`
+- `StationStatus[line_id]` to `ProductionLine[line_id]`
+- `MaintenanceEvent[line_id]` to `ProductionLine[line_id]`
 
 ## Role Partner
 
@@ -55,6 +70,10 @@ Logistics partners in the partner portal: each partner sees only its own shipmen
 | Partner | `[partner_id] = USERNAME()` |
 | LineShift | `FALSE()` |
 | Submission | `FALSE()` |
+| LineHour | `FALSE()` |
+| StationHour | `FALSE()` |
+| StationStatus | `FALSE()` |
+| MaintenanceEvent | `FALSE()` |
 
 ## Columns
 
@@ -153,4 +172,67 @@ Logistics partners in the partner portal: each partner sees only its own shipmen
 | week_start | dateTime | Monday of the week. |
 | day_label | string | Short label, for example 24 Nov. |
 | day_sort (hidden) | int64 | Sort key of day_label. |
+
+### LineHour
+
+| Column | Type | Description |
+|---|---|---|
+| line_id (hidden) | string | Production line. |
+| hour_utc | dateTime | Start of the hour (UTC). |
+| hour_local | dateTime | Start of the hour in factory local time. |
+| hour_date (hidden) | dateTime | Day of hour_local. |
+| local_hour | int64 | Hour of the day in factory local time, 0-23. |
+| shift_date | dateTime | Day the shift started (factory local time). |
+| shift | string | Shift in factory local time: A (06-14), B (14-22) or C (22-06). |
+| plan_cases | int64 | Planned shipping cases in the hour. |
+| cases_aggregated | int64 | Shipping cases aggregated in the hour. |
+| cases_with_mismatch | int64 | Shipping cases with an aggregation mismatch or rework. |
+
+### StationHour
+
+| Column | Type | Description |
+|---|---|---|
+| line_id (hidden) | string | Production line. |
+| station | string | BUNDLE_AGGREGATION or CASE_AGGREGATION. |
+| hour_utc | dateTime | Start of the hour (UTC). |
+| hour_local | dateTime | Start of the hour in factory local time. |
+| hour_date | dateTime | Day of hour_local. |
+| local_hour | int64 | Hour of the day in factory local time, 0-23. |
+| codes_expected | int64 | Codes the scanner should have read. |
+| codes_read | int64 | Codes the scanner read. |
+| no_reads | int64 | Codes the scanner missed. |
+| read_rate_pct | double | Average read rate the scanner reported in the hour, in percent; empty when idle. |
+| minutes_degraded | int64 | Minutes with scanner_status DEGRADED. |
+| minutes_bypass | int64 | Minutes in BYPASS mode (the line runs on without a read). |
+| minutes_idle | int64 | Minutes with the scanner IDLE (line not producing). |
+
+### StationStatus
+
+| Column | Type | Description |
+|---|---|---|
+| line_id (hidden) | string | Production line. |
+| station | string | BUNDLE_AGGREGATION or CASE_AGGREGATION. |
+| from_utc | dateTime | Start of the period (UTC). |
+| to_utc | dateTime | End of the period (UTC), exclusive. |
+| from_local | dateTime | Start in factory local time. |
+| to_local | dateTime | End in factory local time, exclusive. |
+| scanner_status | string | OK, DEGRADED or IDLE. |
+| station_mode | string | NORMAL or BYPASS. |
+| minutes | int64 | Length of the period in minutes. |
+| read_rate_pct | double | Average read rate the scanner reported in the period, in percent; empty when idle. |
+
+### MaintenanceEvent
+
+| Column | Type | Description |
+|---|---|---|
+| log_id | string | Log entry, for example MNT-00056. |
+| line_id (hidden) | string | Production line. |
+| ts_utc | dateTime | When it was logged (UTC). |
+| ts_local | dateTime | When it was logged, factory local time. |
+| event_date | dateTime | Day of ts_local. |
+| maintenance_type | string | SCANNER_FAULT, OPERATING_MODE_CHANGE, REPAIR, CORRECTIVE or PREVENTIVE. |
+| component | string | Component, for example Case aggregation scanner (camera 2). |
+| description | string | What happened. |
+| technician | string | Who logged it. |
+| downtime_minutes | int64 | Line stop caused, in minutes. |
 

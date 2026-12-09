@@ -335,7 +335,7 @@ def check_experiences(c, data):
     for dirpath, _, files in os.walk(exp):
         for f in files:
             path = os.path.join(dirpath, f)
-            if f.endswith((".rdl", ".json")):
+            if f.endswith((".rdl", ".json", ".png")):
                 continue
             text = open(path, encoding="utf-8").read()
             if _re.search(r"\{\{\s*[a-z0-9_]+\s*\}\}", text):
@@ -347,6 +347,8 @@ def check_experiences(c, data):
                     pyerr.append(f"{f}: {e}")
     c.check("experiences/: no placeholders left, Python files parse", not left and not pyerr,
             ", ".join(left + pyerr))
+    check_plant(c, data, t, cols, meas)
+
     tdir = os.path.join(data, "tutorial")
     broken = []
     for f in sorted(os.listdir(tdir)):
@@ -357,6 +359,62 @@ def check_experiences(c, data):
             if not os.path.exists(os.path.normpath(os.path.join(tdir, link))):
                 broken.append(f"{f}: {link}")
     c.check("Part 8 pages: relative links resolve", not broken, ", ".join(broken[:5]))
+
+
+def check_plant(c, data, t, cols, meas):
+    """Part 8.4 plant screen: tables, DAX references, what-if self-consistency, scene and kit files."""
+    import re as _re
+    import subprocess
+    import xml.dom.minidom
+    import ux_plant as up
+    line_id, label, day = up.s1_line_day(t)
+    hours, runs, events = up.s1_day_inputs(t, line_id, day)
+    c.check("Plant: S1 line-day has the 120 mismatched cases and one bypass period",
+            line_id == "PL-02-L3" and sum(h["cases_with_mismatch"] for h in hours) == 120 and len(runs) == 1,
+            f"{line_id} {day} runs={len(runs)}")
+    lh = sum(r["cases_with_mismatch"] for r in t["LineHour"]["rows"])
+    ls = sum(r["cases_with_mismatch"] for r in t["LineShift"]["rows"])
+    lc = sum(r["cases_aggregated"] for r in t["LineHour"]["rows"])
+    sc = sum(r["cases_aggregated"] for r in t["LineShift"]["rows"])
+    c.check("Plant: LineHour totals equal LineShift (cases and mismatches)", lh == ls and lc == sc,
+            f"cases {lc}/{sc}, mismatches {lh}/{ls}")
+    actual = up.scenarios(t, line_id, day)[0]["outcome"]
+    c.check("Plant: what-if of the actual decision reproduces the day",
+            actual["mismatch_cases"] == sum(h["cases_with_mismatch"] for h in hours)
+            and actual["cases_out"] == sum(h["cases_aggregated"] for h in hours), str(actual))
+    kit = os.path.join(data, "experiences", "fabric-app", "tt", "plant")
+    dax = open(os.path.join(kit, "plant-queries.dax"), encoding="utf-8").read()
+    code = "\n".join(l for l in dax.splitlines() if not l.strip().startswith("//"))
+    allcols = {(tb, col) for tb, cs in cols.items() for col in cs}
+    allmeas = {m for ms in meas.values() for m in ms}
+    bad = [f"'{tb}'[{col}]" for tb, col in _re.findall(r"'(\w+)'\[(\w+)\]", code) if (tb, col) not in allcols]
+    named = set(_re.findall(r'"(\w+)",', code))
+    bad += [f"[{m}]" for m in _re.findall(r"(?<!')\[([^\]]+)\]", code) if m not in allmeas and m not in named]
+    c.check("Plant: DAX queries reference only existing columns and measures", not bad, ", ".join(sorted(set(bad))))
+    try:
+        svg = open(os.path.join(kit, "plant-scene.svg"), encoding="utf-8").read()
+        doc = xml.dom.minidom.parseString(svg)
+        st = json.load(open(os.path.join(kit, "stations.json"), encoding="utf-8"))
+        ids = {e.getAttribute("id") for tag in ("g", "circle") for e in doc.getElementsByTagName(tag)}
+        vb = st["viewBox"]
+        ok = all(s_["svg_group"] in ids and s_["status_light"] in ids and 0 < s_["anchor"]["x"] < vb["width"]
+                 and 0 < s_["anchor"]["y"] < vb["height"] for s_ in st["stations"])
+        detail = f"{len(st['stations'])} stations"
+    except Exception as e:  # noqa: BLE001
+        ok, detail = False, str(e)
+    c.check("Plant: scene SVG is well-formed and every station has a group, a light and an anchor inside the view",
+            ok, detail)
+    fx = json.load(open(os.path.join(kit, "s1-day.sample.json"), encoding="utf-8"))
+    c.check("Plant: fixture matches the generator's scenarios",
+            [s_["expected"]["mismatchCases"] for s_ in fx["scenarios"]]
+            == [s_["outcome"]["mismatch_cases"] for s_ in up.scenarios(t, line_id, day)])
+    try:
+        r = subprocess.run(["node", os.path.join(kit, "whatIf.check.mjs")], capture_output=True, text=True,
+                           timeout=60)
+        c.check("Plant: whatIf.ts returns the expected outcomes (node whatIf.check.mjs)", r.returncode == 0,
+                (r.stdout + r.stderr).strip().splitlines()[-1] if (r.stdout + r.stderr).strip() else "")
+    except FileNotFoundError:
+        print("[SKIP] Plant: whatIf.ts check needs Node.js")
 
 
 def main():

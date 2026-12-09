@@ -34,7 +34,7 @@ fi
 
 echo "== 4/4 Copying the T&T kit to $APP/tt"
 mkdir -p tt
-cp "$KIT"/* tt/
+cp -R "$KIT"/. tt/
 echo
 echo "Done. Next:"
 echo "  cd $APP && code .      # give GitHub Copilot the prompt in tt/copilot-prompt.md"

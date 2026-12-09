@@ -11,6 +11,7 @@ everything that is specific to Track & Trace, so you only describe the app once.
 | `tt/workbench-queries.dax` | The DAX queries of the three exception queues, checked against **TrackTraceUX** |
 | `tt/ExceptionAction.ts` | The app's own table: who assigned what, root causes and notes (Rayfin data model) |
 | `tt/acceptance.md` | What to check before the demo |
+| `tt/plant/` | The **plant screen**: design spec, coding-agent prompt, DAX queries, isometric scene (SVG), station anchors, the *test a decision* calculation with its self-check, and acceptance checks |
 
 ## What the app does
 
@@ -18,6 +19,20 @@ Marta's queue shows three kinds of exceptions, read from **TrackTraceUX** with e
 aggregation mismatches per line and day, rejected authority submissions without a resubmission, and delayed
 shipments. She assigns an exception, records the root cause, adds a note and attaches the maintenance log. Those
 actions are stored in the app's own SQL database (Rayfin data), and the attachment in the app's file storage.
+
+## Plant screen (optional second build)
+
+A designed operations dashboard on top of the workbench: an isometric drawing of the packaging line with status
+lights, a replay of the shift, the hourly output against plan, a shift timeline with the bypass period, station
+gauges, and *Test a decision* (bypass or stop the line, and when the scanner is fixed). Three tabs: Overview,
+Operations, Analytics.
+
+![Plant scene](tt/plant/plant-scene-preview.png)
+
+After the workbench builds, give the coding agent `tt/plant/plant-prompt.md`. It follows `tt/plant/plant-design.md`,
+reads only the queries in `tt/plant/plant-queries.dax`, and uses `tt/plant/whatIf.ts` unchanged; check the calculation
+with `node tt/plant/whatIf.check.mjs` and the screen with `tt/plant/plant-acceptance.md`. The scene is a static SVG
+generated with the sample (`generator/ux_plant.py`); the status lights and callouts are the live part.
 
 ## Prerequisites
 
@@ -35,7 +50,8 @@ actions are stored in the app's own SQL database (Rayfin data), and the attachme
 #    or PowerShell:
 #    ./setup_workbench.ps1 -AppName tt-workbench -WorkspaceName "<workspace name>" -WorkspaceId <id> -ModelId <id>
 
-# 2. Build the app with the coding agent: open the project and give it tt/copilot-prompt.md.
+# 2. Build the app with the coding agent: open the project and give it tt/copilot-prompt.md
+#    (then, optionally, tt/plant/plant-prompt.md for the plant screen).
 cd tt-workbench
 code .
 

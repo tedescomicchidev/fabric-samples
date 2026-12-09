@@ -33,6 +33,6 @@ if ($m.Success) {
 
 Write-Host "== 4/4 Copying the T&T kit to $AppName/tt"
 New-Item -ItemType Directory -Force -Path tt | Out-Null
-Copy-Item -Path (Join-Path $Kit "*") -Destination tt -Force
+Copy-Item -Path (Join-Path $Kit "*") -Destination tt -Recurse -Force
 Write-Host ""
 Write-Host "Done. Next: code . (give GitHub Copilot tt/copilot-prompt.md), npm run dev, npx rayfin up"

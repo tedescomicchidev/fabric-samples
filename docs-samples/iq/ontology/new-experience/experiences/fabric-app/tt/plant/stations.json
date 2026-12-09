@@ -1,0 +1,87 @@
+{
+ "viewBox": {
+  "width": 1400,
+  "height": 820
+ },
+ "stations": [
+  {
+   "id": "PACKER",
+   "label": "Packer · pack serialization",
+   "number": "01",
+   "telemetry_station": null,
+   "anchor": {
+    "x": 469.2,
+    "y": 184.1
+   },
+   "svg_group": "st-PACKER",
+   "status_light": "light-PACKER"
+  },
+  {
+   "id": "BUNDLER",
+   "label": "Bundler · bundle aggregation",
+   "number": "02",
+   "telemetry_station": "BUNDLE_AGGREGATION",
+   "anchor": {
+    "x": 604.7,
+    "y": 262.3
+   },
+   "svg_group": "st-BUNDLER",
+   "status_light": "light-BUNDLER"
+  },
+  {
+   "id": "CASE_PACKER",
+   "label": "Case packer · case aggregation",
+   "number": "03",
+   "telemetry_station": "CASE_AGGREGATION",
+   "anchor": {
+    "x": 740.1,
+    "y": 326.6
+   },
+   "svg_group": "st-CASE_PACKER",
+   "status_light": "light-CASE_PACKER"
+  },
+  {
+   "id": "PALLETIZER",
+   "label": "Palletizer · pallet label",
+   "number": "04",
+   "telemetry_station": null,
+   "anchor": {
+    "x": 880.6,
+    "y": 435.5
+   },
+   "svg_group": "st-PALLETIZER",
+   "status_light": "light-PALLETIZER"
+  },
+  {
+   "id": "REWORK",
+   "label": "Rework",
+   "number": "05",
+   "telemetry_station": null,
+   "anchor": {
+    "x": 599.7,
+    "y": 467.9
+   },
+   "svg_group": "st-REWORK",
+   "status_light": "light-REWORK"
+  },
+  {
+   "id": "DOCK",
+   "label": "Outbound dock",
+   "number": "06",
+   "telemetry_station": null,
+   "anchor": {
+    "x": 910.7,
+    "y": 635.9
+   },
+   "svg_group": "st-DOCK",
+   "status_light": "light-DOCK"
+  }
+ ],
+ "statusClasses": {
+  "OK": "status-running",
+  "DEGRADED": "status-degraded",
+  "BYPASS": "status-bypass",
+  "IDLE": "status-idle"
+ },
+ "rule": "BYPASS wins over DEGRADED; stations without telemetry are running when the line produced cases in that hour, otherwise idle."
+}

@@ -11,7 +11,7 @@ through different surfaces, and the question decides the surface, not the other 
 | [8.1](tutorial-8-1-interactive-report.md) | Interactive Power BI report | Visual analytics | Report **TT Operations** | Yes |
 | [8.2](tutorial-8-2-paginated-report.md) | Paginated report | Visual analytics | Paginated report **TTMonthlyRejections** | Yes, except the e-mail subscription |
 | [8.3](tutorial-8-3-scorecard.md) | Scorecard (and dashboard) | Visual analytics | Scorecard **TT Health Scorecard** | Partly: goals and check-ins; owners and connected values are manual. Dashboard: manual |
-| [8.4](tutorial-8-4-fabric-app.md) | Fabric app built with Rayfin | Custom applications | The T&T exception workbench | Partly: scaffold and connection by script, app code with a coding agent |
+| [8.4](tutorial-8-4-fabric-app.md) | Fabric app built with Rayfin | Custom applications | The T&T exception workbench, and a designed plant screen with *test a decision* | Partly: scaffold and connection by script, app code with a coding agent |
 | [8.5](tutorial-8-5-copilot-power-bi.md) | Copilot in Power BI (and the data agent) | Conversational AI | A Copilot-ready model | Partly: descriptions; AI instructions and verified answers are manual |
 | [8.6](tutorial-8-6-realtime-dashboard.md) | Real-Time Dashboard | Real-time | Dashboard **TT Line Monitor** and a live event stream | Yes, except the Activator alert |
 | [8.7](tutorial-8-7-partner-portal.md) | Power BI Embedded for partners | Systems and partners | The partner portal | Mostly: the app registration and one tenant setting are manual |
@@ -41,6 +41,7 @@ to targets, and finally whether the question is ad hoc or recurring.
 | Is Line 3 stalling right now? | Seconds matter | **Real-Time Dashboard** (8.6) | KQL on the eventhouse refreshes as events land; a report refreshes on a schedule |
 | Can our carrier see only its own delays? | Viewer is outside the company | **Power BI Embedded** (8.7) | The partner signs in to your site and needs no Power BI licence; row-level security limits the rows |
 | Who fixes these 120 cases, and how? | Someone must act and record | **Fabric app** (8.4) | Reports read; an app writes: assignments, root causes, attachments |
+| Should Line 3 run on in bypass or stop? | A decision with trade-offs, shown to the floor | **Fabric app, plant screen** (8.4) | A designed view of the line with a what-if the shift lead can play with; beyond what report visuals and what-if parameters lay out |
 | Send the month's rejections as a PDF | It must print or be filed | **Paginated report** (8.2) | Every row on exact pages; PDF, Excel, Word export and e-mail subscriptions |
 | Is every market on target? | Targets with owners | **Scorecard** (8.3) | Goals with targets, status, owners and check-ins |
 | Why did Gamma's acceptance rate fall? | Ad hoc, in one report | **Copilot in Power BI** (8.5) | Answers next to the report, from the model, with the user's rights |
@@ -93,6 +94,7 @@ These steps have no public API, or need an administrator. Each page has the exac
 | Owners of the scorecard goals; connecting a goal to a report value | 8.3 | 5 min |
 | A Power BI dashboard with pinned tiles (optional) | 8.3 | 5 min |
 | `setup_workbench.sh`, then the coding agent builds the app; `npx rayfin up` | 8.4 | 30 to 60 min |
+| Optional plant screen: the coding agent builds it from `tt/plant/plant-prompt.md`, then two or three design rounds | 8.4 | 1 to 3 hours |
 | AI instructions, verified answers, *Approved for Copilot* | 8.5 | 10 min |
 | The Activator alert to Teams on the dashboard tile | 8.6 | 5 min |
 | App registration with a secret, tenant setting for service principals, `python portal.py` | 8.7 | 10 min, plus an admin |

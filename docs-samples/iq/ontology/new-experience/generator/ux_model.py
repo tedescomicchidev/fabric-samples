@@ -289,6 +289,8 @@ def ux_tables(root):
                     _col("day_sort", "int64", "Sort key of day_label.", hidden=True)],
         "rows": date_rows,
     }
+    import ux_plant  # the plant screen of the Fabric app (8.4): LineHour, StationHour, StationStatus, MaintenanceEvent
+    t.update(ux_plant.plant_tables(root, _local, _shift, SHIFT_LABEL, _col))
     return t
 
 
@@ -352,6 +354,12 @@ ROLE_FILTERS = {  # the Partner role of the partner portal (embed for your custo
     "Submission": "FALSE()",
 }
 
+import ux_plant as _ux_plant  # noqa: E402
+
+RELATIONSHIPS += _ux_plant.RELATIONSHIPS
+MEASURES.update(_ux_plant.MEASURES)
+ROLE_FILTERS.update(_ux_plant.ROLE_FILTERS)
+
 M_TYPES = {"string": "type text", "int64": "Int64.Type", "double": "type number", "boolean": "type logical",
            "date": "type date", "dateTime": "type datetime"}
 TMSL_TYPES = {"string": "string", "int64": "int64", "double": "double", "boolean": "boolean", "date": "dateTime",
@@ -359,14 +367,15 @@ TMSL_TYPES = {"string": "string", "int64": "int64", "double": "double", "boolean
 
 
 def _m_expression(table):
-    rows = [{c["name"]: r.get(c["name"]) for c in table["columns"]} for r in table["rows"]]
+    # Rows as JSON arrays in column order (no repeated keys), base64 so the M string needs no escaping.
+    rows = [[r.get(c["name"]) for c in table["columns"]] for r in table["rows"]]
     payload = base64.b64encode(json.dumps(rows, separators=(",", ":")).encode("utf-8")).decode("ascii")
     names = [c["name"] for c in table["columns"]]
     types = ", ".join(f'{{"{c["name"]}", {M_TYPES[c["type"]]}}}' for c in table["columns"])
     return [
         "let",
         f'    Source = Json.Document(Binary.FromText("{payload}", BinaryEncoding.Base64)),',
-        f"    AsTable = Table.FromRecords(Source, {{{', '.join(json.dumps(n) for n in names)}}}, MissingField.UseNull),",
+        f"    AsTable = Table.FromRows(Source, {{{', '.join(json.dumps(n) for n in names)}}}),",
         f"    Typed = Table.TransformColumnTypes(AsTable, {{{types}}})",
         "in",
         "    Typed",

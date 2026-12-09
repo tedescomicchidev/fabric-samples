@@ -1,0 +1,139 @@
+// DAX queries of the plant screen, against the semantic model TrackTraceUX (tutorial part 8.4, plant screen).
+// The app sends them with client.connectors.ttmodel.executeQuery({ query }).
+//
+// Parameters: the app replaces the tokens before it sends a query.
+//   __LINE_ID__   a line_id from query P0 (never free text typed by a user)
+//   __Y__, __M__, __D__   year, month and day of the selected day, as integers the app formats itself
+// All times are factory local time (columns *_local), except where a column ends in _utc.
+// Expected values are for PL-02 Line 3 on Tuesday 24 November 2026 with the sample data.
+
+// P0. Lines on the selected day: the line picker and the Overview tiles.
+//     Expected: PL-02-L3 with plan 160, out 160, mismatches 120.
+EVALUATE
+SUMMARIZECOLUMNS(
+    'ProductionLine'[line_id],
+    'ProductionLine'[line_label],
+    'Factory'[factory_name],
+    FILTER(ALL('Date'[date]), 'Date'[date] = DATE(__Y__, __M__, __D__)),
+    "plan_cases", [Plan Cases],
+    "cases_out", [Line Output Cases],
+    "mismatch_cases", [Line Mismatch Cases]
+)
+ORDER BY 'ProductionLine'[line_id]
+
+// P1. Hours of the line-day: hourly bars, shift totals, shift timeline, and the what-if input.
+//     Expected: 17 rows (local hours 6 to 22); shift A plan 80, out 79, mismatches 63;
+//     shift B plan 80, out 80, mismatches 57.
+EVALUATE
+SELECTCOLUMNS(
+    FILTER('LineHour', 'LineHour'[line_id] = "__LINE_ID__" && 'LineHour'[hour_date] = DATE(__Y__, __M__, __D__)),
+    "hour_local", 'LineHour'[hour_local],
+    "local_hour", 'LineHour'[local_hour],
+    "shift", 'LineHour'[shift],
+    "plan_cases", 'LineHour'[plan_cases],
+    "cases_aggregated", 'LineHour'[cases_aggregated],
+    "cases_with_mismatch", 'LineHour'[cases_with_mismatch]
+)
+ORDER BY [hour_local]
+
+// P2. Scanner readings per station and hour: station gauges and the what-if input (minutes_bypass of
+//     CASE_AGGREGATION). Expected: CASE_AGGREGATION in bypass 20 minutes in hour 7, 60 minutes in hours 8 to 18,
+//     40 minutes in hour 19; BUNDLE_AGGREGATION around 99.9% all day.
+EVALUATE
+SELECTCOLUMNS(
+    FILTER('StationHour', 'StationHour'[line_id] = "__LINE_ID__" && 'StationHour'[hour_date] = DATE(__Y__, __M__, __D__)),
+    "station", 'StationHour'[station],
+    "hour_local", 'StationHour'[hour_local],
+    "local_hour", 'StationHour'[local_hour],
+    "read_rate_pct", 'StationHour'[read_rate_pct],
+    "no_reads", 'StationHour'[no_reads],
+    "minutes_degraded", 'StationHour'[minutes_degraded],
+    "minutes_bypass", 'StationHour'[minutes_bypass],
+    "minutes_idle", 'StationHour'[minutes_idle]
+)
+ORDER BY [station], [hour_local]
+
+// P3. Status periods that overlap the day: the colour of each status light at the clock time, and the stop band
+//     on the timeline. Expected: CASE_AGGREGATION DEGRADED / BYPASS from 07:40 to 19:40, read rate 91.9%.
+EVALUATE
+SELECTCOLUMNS(
+    FILTER(
+        'StationStatus',
+        'StationStatus'[line_id] = "__LINE_ID__"
+            && 'StationStatus'[from_local] < DATE(__Y__, __M__, __D__) + 1
+            && 'StationStatus'[to_local] > DATE(__Y__, __M__, __D__)
+    ),
+    "station", 'StationStatus'[station],
+    "from_local", 'StationStatus'[from_local],
+    "to_local", 'StationStatus'[to_local],
+    "scanner_status", 'StationStatus'[scanner_status],
+    "station_mode", 'StationStatus'[station_mode],
+    "minutes", 'StationStatus'[minutes],
+    "read_rate_pct", 'StationStatus'[read_rate_pct]
+)
+ORDER BY [station], [from_local]
+
+// P4. Maintenance log of the line-day: the callout on the station and the markers on the timeline.
+//     Expected: SCANNER_FAULT 07:20, OPERATING_MODE_CHANGE (bypass) 07:38, REPAIR 19:40.
+EVALUATE
+SELECTCOLUMNS(
+    FILTER('MaintenanceEvent', 'MaintenanceEvent'[line_id] = "__LINE_ID__" && 'MaintenanceEvent'[event_date] = DATE(__Y__, __M__, __D__)),
+    "log_id", 'MaintenanceEvent'[log_id],
+    "ts_local", 'MaintenanceEvent'[ts_local],
+    "maintenance_type", 'MaintenanceEvent'[maintenance_type],
+    "component", 'MaintenanceEvent'[component],
+    "description", 'MaintenanceEvent'[description],
+    "technician", 'MaintenanceEvent'[technician],
+    "downtime_minutes", 'MaintenanceEvent'[downtime_minutes]
+)
+ORDER BY [ts_local]
+
+// P5. Overview KPIs for the 7 days ending on the selected day (targets: error rate below 0.5%, acceptance 98%,
+//     submitted within SLA 99%).
+EVALUATE
+CALCULATETABLE(
+    ROW(
+        "error_rate", [Aggregation Error Rate %],
+        "cases", [Cases Aggregated],
+        "mismatch_cases", [Cases With Mismatch],
+        "acceptance_rate", [Acceptance Rate %],
+        "within_sla_rate", [Submitted Within SLA %],
+        "rejected", [Rejected Submissions],
+        "delayed_shipments", [Delayed Shipments]
+    ),
+    FILTER(ALL('Date'[date]), 'Date'[date] > DATE(__Y__, __M__, __D__) - 7 && 'Date'[date] <= DATE(__Y__, __M__, __D__))
+)
+
+// P6. Analytics: error rate per line and week, last 4 weeks.
+EVALUATE
+SUMMARIZECOLUMNS(
+    'Date'[week_start],
+    'ProductionLine'[line_label],
+    FILTER(ALL('Date'[date]), 'Date'[date] > DATE(__Y__, __M__, __D__) - 28 && 'Date'[date] <= DATE(__Y__, __M__, __D__)),
+    "cases", [Cases Aggregated],
+    "mismatch_cases", [Cases With Mismatch],
+    "error_rate", [Aggregation Error Rate %]
+)
+ORDER BY 'Date'[week_start], 'ProductionLine'[line_label]
+
+// P7. Analytics: mismatches per shift and market, last 4 weeks.
+EVALUATE
+SUMMARIZECOLUMNS(
+    'LineShift'[shift],
+    'Market'[market_name],
+    FILTER(ALL('Date'[date]), 'Date'[date] > DATE(__Y__, __M__, __D__) - 28 && 'Date'[date] <= DATE(__Y__, __M__, __D__)),
+    "cases", [Cases Aggregated],
+    "mismatch_cases", [Cases With Mismatch]
+)
+ORDER BY 'LineShift'[shift], 'Market'[market_name]
+
+// P8. Analytics: authority acceptance per market and week, last 4 weeks.
+EVALUATE
+SUMMARIZECOLUMNS(
+    'Date'[week_start],
+    'Market'[market_name],
+    FILTER(ALL('Date'[date]), 'Date'[date] > DATE(__Y__, __M__, __D__) - 28 && 'Date'[date] <= DATE(__Y__, __M__, __D__)),
+    "acceptance_rate", [Acceptance Rate %],
+    "rejected", [Rejected Submissions]
+)
+ORDER BY 'Date'[week_start], 'Market'[market_name]

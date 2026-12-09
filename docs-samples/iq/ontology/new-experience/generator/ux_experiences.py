@@ -21,6 +21,7 @@ from datetime import datetime, timedelta, timezone
 import ontology_notebook
 import ontology_spec
 import ux_model
+import ux_plant
 
 FILES_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "experience_files")
 SETUP_NB = "setup_experiences.ipynb"
@@ -651,14 +652,21 @@ def write_experiences(root, ctx, as_of, s1_day):
             _write(os.path.join(out, rel), data, binary=True)
             if f.endswith(".sh") or f == "portal.py":
                 os.chmod(os.path.join(out, rel), 0o755)
+    ux_plant.write_kit_files(ux_model.ux_tables(root), os.path.join(out, "fabric-app", "tt", "plant"))
     written = []
     for dirpath, _, files in os.walk(out):
         written += [os.path.relpath(os.path.join(dirpath, f), root) for f in files]
     return sorted(written)
 
 
+def _s1_label_id_day(t):
+    line_id, label, day = ux_plant.s1_line_day(t)
+    return label, line_id, day
+
+
 def tutorial_context(root, as_of):
     t = ux_model.ux_tables(root)
+    plant = ux_plant.plant_context(t, *_s1_label_id_day(t))
     sc = ux_model.scorecard_spec(root, as_of)
     gamma_acc = next(g for g in sc["goals"] if g["market"] == "Market Gamma" and "acceptance" in g["kpi"])
     gamma_last = gamma_acc["values"][-1]
@@ -697,4 +705,5 @@ def tutorial_context(root, as_of):
         "ux_partner_first_count": per_partner[carriers[0]],
         "ux_partner_s2": s2["partner_id"], "ux_partner_s2_name": pname[s2["partner_id"]],
         "ux_partner_s2_count": per_partner[s2["partner_id"]], "ux_s2_shipment": s2["shipment_id"],
+        **plant,
     }
